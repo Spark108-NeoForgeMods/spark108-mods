@@ -9,4 +9,4 @@
 	url = https://github.com/spark108/spark108-autoendportal.git
 [submodule "Spark108-Models"]
 	path = Spark108-Models
-	url = ./Spark108-Models
+	url = https://github.com/spark108/spark108-models.git
