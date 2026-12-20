@@ -3,7 +3,7 @@
 	url = https://github.com/spark108/spark108-core.git
 [submodule "Spark108-CoreChat"]
 	path = Spark108-CoreChat
-	url = ./Spark108-CoreChat
+	url = https://github.com/spark108/spark108-corechat.git
 [submodule "Spark108-EndPortal"]
 	path = Spark108-EndPortal
 	url = https://github.com/spark108/spark108-autoendportal.git
