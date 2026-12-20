@@ -1,0 +1,12 @@
+[submodule "Spark108-Core"]
+	path = Spark108-Core
+	url = https://github.com/spark108/spark108-core.git
+[submodule "Spark108-CoreChat"]
+	path = Spark108-CoreChat
+	url = ./Spark108-CoreChat
+[submodule "Spark108-EndPortal"]
+	path = Spark108-EndPortal
+	url = https://github.com/spark108/spark108-autoendportal.git
+[submodule "Spark108-Models"]
+	path = Spark108-Models
+	url = https://github.com/spark108/ExampleMod-1.7.10.git
