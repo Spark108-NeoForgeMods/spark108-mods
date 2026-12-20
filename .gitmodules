@@ -10,3 +10,6 @@
 [submodule "Spark108-Models"]
 	path = Spark108-Models
 	url = https://github.com/spark108/spark108-models.git
+[submodule "Spark108-ChatGUI"]
+	path = Spark108-ChatGUI
+	url = https://github.com/spark108/spark108-chatgui.git
