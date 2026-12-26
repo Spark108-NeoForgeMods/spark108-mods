@@ -4,7 +4,7 @@
 
 | Мод | Назначение |
 | --- | --- |
-| [Spark108-Core](https://github.com/Spark108-NeoForgeMods/spark108-core) | Общая библиотека для работы с JSON-настройками и выделения областей. Позволяет менять настройки прямо в игре через `/cmgr` и показывает границы выделения. |
+| [Spark108-Core](https://github.com/Spark108-NeoForgeMods/spark108-core) | Общая библиотека для JSON-настроек и выделения областей с отображением границ и точек. Команда `/cmgr gui` открывает редактор серверных конфигураций для изменения отдельных настроек или всего JSON-файла. |
 | [Spark108-CoreChat](https://github.com/Spark108-NeoForgeMods/spark108-corechat) | Определяет на сервере канал каждого сообщения и передаёт его клиенту вместе с текстом. Другие моды могут узнать канал через API. |
 | [Spark108-ChatGUI](https://github.com/Spark108-NeoForgeMods/spark108-chatgui) | Добавляет в клиентский чат общую вкладку «Все» и вкладки каналов CoreChat. Хранит историю каждого канала и отмечает вкладки с непрочитанными сообщениями. |
 | [Spark108-AutoEndPortal](https://github.com/Spark108-NeoForgeMods/spark108-autoendportal) | После первой победы над драконом Края превращает установленные рамки и заранее выделенные области в действующие порталы. Победителю можно назначить денежную награду. |
@@ -25,7 +25,7 @@ flowchart TB
 
     Core -.->|выделение областей| WE["WorldEdit (Forge / Bukkit)"]
     Core -.->|без двойной рамки| CUI["WorldEdit CUI"]
-    Portal -..->|выплата награды| Vault["Vault (Bukkit)"]
+    Portal -.->|выплата награды| Vault["Vault (Bukkit)"]
 
     classDef spark fill:#e6f0ff,stroke:#4374b5,color:#143967
     classDef external fill:#e6f6ef,stroke:#388269,color:#165141
