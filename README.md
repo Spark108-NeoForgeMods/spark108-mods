@@ -10,6 +10,7 @@
 | [Spark108-CarryOnPermissions](https://github.com/Spark108-NeoForgeMods/Spark108-CarryOnPermissions) | Проверяет право игрока в LuckPerms, прежде чем разрешить перенос блоков и существ с помощью Carry On. |
 | [Spark108-EconomyApi](https://github.com/Spark108-NeoForgeMods/Spark108-EconomyAPI) | Предоставляет единый серверный API для балансов и переводов. Поддерживает собственное хранилище и несколько внешних экономических модов. |
 | [Spark108-Social](https://github.com/Spark108-NeoForgeMods/Spark108-Social) | Добавляет меню действий при взаимодействии с игроком, переводы валюты и обмен предметами с подтверждением. Через API можно выводить подписи рядом с моделью игрока. |
+| [Spark108-Fixes](https://github.com/Spark108-NeoForgeMods/Spark108-Fixes) | Исправляет синхронизацию экипировки и отрисовку плавильни Tinkers’ Construct, а также свойства направления у блоков Forestry. Адаптирует Gravitation Suite и Advanced Solar Panels к IC2 без изменения исходных JAR. |
 
 ## Прямые зависимости
 
@@ -24,6 +25,7 @@ flowchart TB
     Carry --> Perms["LuckPerms"]
     Social["Spark108-Social"] --> Economy["Spark108-EconomyApi"]
     Social --> Perms
+    Fixes["Spark108-Fixes"]
 
     Core -.->|выделение областей| WE["WorldEdit (NeoForge / Bukkit)"]
     Core -.->|без двойной рамки| CUI["WorldEdit CUI"]
@@ -31,9 +33,14 @@ flowchart TB
     Economy -.->|баланс| Magic["Magic Coins"]
     Economy -.->|баланс| SG["SG Economy"]
     Economy -.->|баланс| SDM["SDM Economy"]
+    Fixes -.->|экипировка и плавильня| TCon["Tinkers’ Construct"]
+    Fixes -.->|направление блоков| Forestry["Forestry"]
+    Fixes -.->|API дополнений| IC2["IndustrialCraft 2 Refactored"]
+    Fixes -.->|совместимость с IC2| Grav["Gravitation Suite"]
+    Fixes -.->|совместимость с IC2| Solar["Advanced Solar Panels"]
 
     classDef spark fill:#e6f0ff,stroke:#4374b5,color:#143967
     classDef external fill:#e6f6ef,stroke:#388269,color:#165141
-    class Core,Portal,Models,Carry,Economy,Social spark
-    class CarryOn,Perms,WE,CUI,Vault,Magic,SG,SDM external
+    class Core,Portal,Models,Carry,Economy,Social,Fixes spark
+    class CarryOn,Perms,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,IC2,Grav,Solar external
 ```
