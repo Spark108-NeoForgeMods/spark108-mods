@@ -1,15 +1,15 @@
 [submodule "Spark108-Core"]
 	path = Spark108-Core
 	url = https://github.com/spark108/spark108-core.git
-	branch = 1.21.1
+	branch = neoforge-1.21.1
 [submodule "Spark108-EndPortal"]
 	path = Spark108-EndPortal
 	url = https://github.com/spark108/spark108-autoendportal.git
-	branch = 1.21.1
+	branch = neoforge-1.21.1
 [submodule "Spark108-Models"]
 	path = Spark108-Models
 	url = https://github.com/spark108/spark108-models.git
-	branch = 1.21.1
+	branch = neoforge-1.21.1
 [submodule "Spark108-CarryOnPermissions"]
 	path = Spark108-CarryOnPermissions
 	url = https://github.com/Spark108-NeoForgeMods/Spark108-CarryOnPermissions.git

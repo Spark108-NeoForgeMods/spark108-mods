@@ -1,6 +1,6 @@
 # Spark108 Mods
 
-Ветка `1.21.1` объединяет моды для Minecraft 1.21.1 и NeoForge. Для Spark108-Core, Spark108-AutoEndPortal и Spark108-Models используется ветка `1.21.1`. Проекты из организации Spark108-NeoForgeMods подключены из веток `neoforge-1.21.1`.
+Ветка `neoforge-1.21.1` объединяет моды для Minecraft 1.21.1 и NeoForge. Все подмодули используют одноимённую ветку.
 
 | Мод | Назначение |
 | --- | --- |
