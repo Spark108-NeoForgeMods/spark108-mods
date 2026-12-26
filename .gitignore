@@ -1,5 +1,6 @@
 /servers/
 /clients/
+/artifacts/
 
 # Рабочие каталоги подмодулей, оставшихся в ветке для Forge 1.7.10
 /Spark108-ChatGUI/
