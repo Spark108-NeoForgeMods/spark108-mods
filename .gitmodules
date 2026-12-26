@@ -1,18 +1,24 @@
 [submodule "Spark108-Core"]
 	path = Spark108-Core
 	url = https://github.com/spark108/spark108-core.git
-[submodule "Spark108-CoreChat"]
-	path = Spark108-CoreChat
-	url = https://github.com/spark108/spark108-corechat.git
+	branch = 1.21.1
 [submodule "Spark108-EndPortal"]
 	path = Spark108-EndPortal
 	url = https://github.com/spark108/spark108-autoendportal.git
+	branch = 1.21.1
 [submodule "Spark108-Models"]
 	path = Spark108-Models
 	url = https://github.com/spark108/spark108-models.git
-[submodule "Spark108-ChatGUI"]
-	path = Spark108-ChatGUI
-	url = https://github.com/spark108/spark108-chatgui.git
-[submodule "Spark108-Stardust"]
-	path = Spark108-Stardust
-	url = ../Spark108-Stardust.git
+	branch = 1.21.1
+[submodule "Spark108-CarryOnPermissions"]
+	path = Spark108-CarryOnPermissions
+	url = https://github.com/Spark108-NeoForgeMods/Spark108-CarryOnPermissions.git
+	branch = neoforge-1.21.1
+[submodule "Spark108-EconomyAPI"]
+	path = Spark108-EconomyAPI
+	url = https://github.com/Spark108-NeoForgeMods/Spark108-EconomyAPI.git
+	branch = neoforge-1.21.1
+[submodule "Spark108-Social"]
+	path = Spark108-Social
+	url = https://github.com/Spark108-NeoForgeMods/Spark108-Social.git
+	branch = neoforge-1.21.1

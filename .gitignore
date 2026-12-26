@@ -1,0 +1,7 @@
+/servers/
+/clients/
+
+# Рабочие каталоги подмодулей, оставшихся в ветке для Forge 1.7.10
+/Spark108-ChatGUI/
+/Spark108-CoreChat/
+/Spark108-Stardust/
