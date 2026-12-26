@@ -1,18 +1,18 @@
 [submodule "Spark108-Core"]
 	path = Spark108-Core
-	url = https://github.com/spark108/spark108-core.git
+	url = https://github.com/Spark108-NeoForgeMods/spark108-core.git
 [submodule "Spark108-CoreChat"]
 	path = Spark108-CoreChat
-	url = https://github.com/spark108/spark108-corechat.git
+	url = https://github.com/Spark108-NeoForgeMods/spark108-corechat.git
 [submodule "Spark108-EndPortal"]
 	path = Spark108-EndPortal
-	url = https://github.com/spark108/spark108-autoendportal.git
+	url = https://github.com/Spark108-NeoForgeMods/spark108-autoendportal.git
 [submodule "Spark108-Models"]
 	path = Spark108-Models
-	url = https://github.com/spark108/spark108-models.git
+	url = https://github.com/Spark108-NeoForgeMods/spark108-models.git
 [submodule "Spark108-ChatGUI"]
 	path = Spark108-ChatGUI
-	url = https://github.com/spark108/spark108-chatgui.git
+	url = https://github.com/Spark108-NeoForgeMods/spark108-chatgui.git
 [submodule "Spark108-Stardust"]
 	path = Spark108-Stardust
-	url = ../Spark108-Stardust.git
+	url = https://github.com/Spark108-NeoForgeMods/Spark108-Stardust.git
