@@ -42,3 +42,7 @@
 	path = Spark108-SkyBlockGUI
 	url = https://github.com/Spark108-NeoForgeMods/Spark108-SkyBlockGUI.git
 	branch = neoforge-1.21.1
+[submodule "Spark108-AE2Energy"]
+	path = Spark108-AE2Energy
+	url = https://github.com/Spark108-NeoForgeMods/Spark108-AE2Energy.git
+	branch = neoforge-1.21.1

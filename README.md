@@ -5,6 +5,7 @@
 | Мод | Назначение |
 | --- | --- |
 | [Spark108-Core](https://github.com/Spark108-NeoForgeMods/spark108-core) | Общая библиотека для JSON-настроек и выделения областей с отображением границ и точек. Команда `/cmgr gui` открывает редактор серверных конфигураций для изменения отдельных настроек или всего JSON-файла. |
+| [Spark108-AE2Energy](https://github.com/Spark108-NeoForgeMods/Spark108-AE2Energy) | Хранит RF в девяти видах МЭ-ячеек и передаёт энергию через интерфейсы FE и EU по кабелям Applied Energistics 2. Добавляет терминал с зарядным слотом, монитор, излучатель уровня и API для механизмов. |
 | [Spark108-AutoEndPortal](https://github.com/Spark108-NeoForgeMods/spark108-autoendportal) | После первой победы над драконом Энда активирует рамки и зарегистрированные области порталов. Победителю можно назначить денежную награду. |
 | [Spark108-Models](https://github.com/Spark108-NeoForgeMods/spark108-models) | Добавляет пять декоративных статуй с подсвеченными деталями и общей настройкой крафта в Spark108-Core. В руке и на земле видны миниатюры, а детализация установленных статуй зависит от расстояния и настроек графики. |
 | [Spark108-CarryOnPermissions](https://github.com/Spark108-NeoForgeMods/Spark108-CarryOnPermissions) | Проверяет право игрока в LuckPerms, прежде чем разрешить перенос блоков и существ с помощью Carry On. |
@@ -23,6 +24,10 @@
 ```mermaid
 flowchart TB
     Core["Spark108-Core"]
+    Energy["Spark108-AE2Energy"] --> Core
+    Energy --> Applied["Applied Energistics 2"]
+    Energy -.->|обмен EU и зарядка| IC2["IndustrialCraft 2 Refactored"]
+    Energy -.->|подсказки| Jade["Jade"]
     Portal["Spark108-AutoEndPortal"] --> Core
     Models["Spark108-Models"] --> Core
     Carry["Spark108-CarryOnPermissions"] --> CarryOn["Carry On"]
@@ -51,7 +56,7 @@ flowchart TB
     Economy -.->|баланс| SDM["SDM Economy"]
     Fixes -.->|экипировка и плавильня| TCon["Tinkers’ Construct"]
     Fixes -.->|направление блоков| Forestry["Forestry"]
-    Fixes -.->|API дополнений| IC2["IndustrialCraft 2 Refactored"]
+    Fixes -.->|API дополнений| IC2
     Fixes -.->|совместимость с IC2| Grav["Gravitation Suite"]
     Fixes -.->|совместимость с IC2| Solar["Advanced Solar Panels"]
     Fixes -.->|генерация и удаление островов| Sky
@@ -59,8 +64,8 @@ flowchart TB
 
     classDef spark fill:#e6f0ff,stroke:#4374b5,color:#143967
     classDef external fill:#e6f6ef,stroke:#388269,color:#165141
-    class Core,Portal,Models,Carry,Economy,Social,Quiz,BoomBox,Essentials,Fixes,GUI spark
-    class CarryOn,Perms,LDLib,Sky,LibX,Infiniverse,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,IC2,Grav,Solar external
+    class Core,Energy,Portal,Models,Carry,Economy,Social,Quiz,BoomBox,Essentials,Fixes,GUI spark
+    class Applied,Jade,CarryOn,Perms,LDLib,Sky,LibX,Infiniverse,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,IC2,Grav,Solar external
 ```
 
 Spark108-BoomBox работает самостоятельно. Spark108-Fixes включает только исправления для обнаруженных совместимых модов.
