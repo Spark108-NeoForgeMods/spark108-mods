@@ -1,6 +1,6 @@
 # Spark108 Mods
 
-Ветка `neoforge-1.21.1` объединяет моды для Minecraft 1.21.1 и NeoForge. Все подмодули используют одноимённую ветку.
+Ветка `neoforge-1.21.1` объединяет моды для Minecraft 1.21.1 и NeoForge. Все подмодули используют одноимённую ветку. Для загрузки BoomBox, ChatQuiz и Essentials нужен доступ к их приватным репозиториям.
 
 | Мод | Назначение |
 | --- | --- |
@@ -10,7 +10,11 @@
 | [Spark108-CarryOnPermissions](https://github.com/Spark108-NeoForgeMods/Spark108-CarryOnPermissions) | Проверяет право игрока в LuckPerms, прежде чем разрешить перенос блоков и существ с помощью Carry On. |
 | [Spark108-EconomyApi](https://github.com/Spark108-NeoForgeMods/Spark108-EconomyAPI) | Предоставляет единый серверный API для балансов и переводов. Поддерживает собственное хранилище и несколько внешних экономических модов. |
 | [Spark108-Social](https://github.com/Spark108-NeoForgeMods/Spark108-Social) | Добавляет меню действий при взаимодействии с игроком, переводы валюты и обмен предметами с подтверждением. Через Spark108-Core можно настроить расположение подписей у модели игрока и доступ наблюдателей к взаимодействиям. |
-| [Spark108-Fixes](https://github.com/Spark108-NeoForgeMods/Spark108-Fixes) | Исправляет синхронизацию экипировки и отрисовку плавильни Tinkers’ Construct, а также свойства направления у блоков Forestry. Адаптирует Gravitation Suite и Advanced Solar Panels к IC2 без изменения исходных JAR. |
+| [Spark108-ChatQuiz](https://github.com/Spark108-NeoForgeMods/Spark108-ChatQuiz) | Проводит викторины в общем чате и награждает первого игрока, ответившего правильно, монетами, предметами или опытом. Команда `/chatquiz editor` открывает редактор вопросов, категорий и наград. |
+| [Spark108-BoomBox](https://github.com/Spark108-NeoForgeMods/Spark108-Boombox) | Добавляет переносной проигрыватель MP3 и интернет-радио, который можно установить как блок. Игроки поблизости слышат один и тот же источник. |
+| [Spark108-Essentials](https://github.com/Spark108-NeoForgeMods/Spark108-Essentials) | Добавляет команды для домов, варпов, телепортации, управления инвентарём и просмотра сведений об игроках. Поддерживает экономику Spark108 и меню игрока Social. |
+| [Spark108-Fixes](https://github.com/Spark108-NeoForgeMods/Spark108-Fixes) | Исправляет синхронизацию экипировки и отрисовку плавильни Tinkers’ Construct, поворот блоков Forestry и совместимость дополнений с IC2. Обрабатывает циклы генерации в Skyblock Builder и безопасную выгрузку измерений удалённых островов. |
+| [Spark108-SkyBlockGUI](https://github.com/Spark108-NeoForgeMods/Spark108-SkyBlockGUI) | Позволяет выбрать шаблон острова по трёхмерному предпросмотру, создать остров, настроить команду и точки появления. Сервер проверяет права на каждое действие. |
 
 ## Прямые зависимости
 
@@ -26,7 +30,18 @@ flowchart TB
     Social["Spark108-Social"] --> Economy["Spark108-EconomyApi"]
     Social --> Core
     Social --> Perms
+    Quiz["Spark108-ChatQuiz"] --> Economy
+    Quiz --> Perms
+    Quiz --> LDLib["LDLib2"]
+    BoomBox["Spark108-BoomBox"]
+    Essentials["Spark108-Essentials"] --> Perms
+    Essentials -.->|баланс и платежи| Economy
+    Essentials -.->|сведения об игроках и доступ к инвентарю| Social
     Fixes["Spark108-Fixes"]
+    GUI["Spark108-SkyBlockGUI"] --> Fixes
+    GUI --> Sky["Skyblock Builder"]
+    GUI --> LibX["LibX"]
+    GUI --> Perms
 
     Core -.->|выделение областей| WE["WorldEdit (NeoForge / Bukkit)"]
     Core -.->|без двойной рамки| CUI["WorldEdit CUI"]
@@ -39,9 +54,13 @@ flowchart TB
     Fixes -.->|API дополнений| IC2["IndustrialCraft 2 Refactored"]
     Fixes -.->|совместимость с IC2| Grav["Gravitation Suite"]
     Fixes -.->|совместимость с IC2| Solar["Advanced Solar Panels"]
+    Fixes -.->|генерация и удаление островов| Sky
+    Fixes -.->|выгрузка измерений| Infiniverse["Infiniverse"]
 
     classDef spark fill:#e6f0ff,stroke:#4374b5,color:#143967
     classDef external fill:#e6f6ef,stroke:#388269,color:#165141
-    class Core,Portal,Models,Carry,Economy,Social,Fixes spark
-    class CarryOn,Perms,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,IC2,Grav,Solar external
+    class Core,Portal,Models,Carry,Economy,Social,Quiz,BoomBox,Essentials,Fixes,GUI spark
+    class CarryOn,Perms,LDLib,Sky,LibX,Infiniverse,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,IC2,Grav,Solar external
 ```
+
+Spark108-BoomBox работает самостоятельно. Spark108-Fixes включает только исправления для обнаруженных совместимых модов.

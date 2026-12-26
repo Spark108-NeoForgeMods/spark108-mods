@@ -26,3 +26,19 @@
 	path = Spark108-Fixes
 	url = https://github.com/Spark108-NeoForgeMods/Spark108-Fixes.git
 	branch = neoforge-1.21.1
+[submodule "Spark108-ChatQuiz"]
+	path = Spark108-ChatQuiz
+	url = https://github.com/Spark108-NeoForgeMods/Spark108-ChatQuiz.git
+	branch = neoforge-1.21.1
+[submodule "Spark108-BoomBox"]
+	path = Spark108-BoomBox
+	url = https://github.com/Spark108-NeoForgeMods/Spark108-Boombox.git
+	branch = neoforge-1.21.1
+[submodule "Spark108-Essentials"]
+	path = Spark108-Essentials
+	url = https://github.com/Spark108-NeoForgeMods/Spark108-Essentials.git
+	branch = neoforge-1.21.1
+[submodule "Spark108-SkyBlockGUI"]
+	path = Spark108-SkyBlockGUI
+	url = https://github.com/Spark108-NeoForgeMods/Spark108-SkyBlockGUI.git
+	branch = neoforge-1.21.1
