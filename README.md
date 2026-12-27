@@ -14,7 +14,8 @@
 | [Spark108-ChatQuiz](https://github.com/Spark108-NeoForgeMods/Spark108-ChatQuiz) | Проводит викторины в общем чате и награждает первого игрока, ответившего правильно, монетами, предметами или опытом. Команда `/chatquiz editor` открывает редактор вопросов, категорий и наград. |
 | [Spark108-BoomBox](https://github.com/Spark108-NeoForgeMods/Spark108-Boombox) | Добавляет переносной проигрыватель MP3 и интернет-радио, который можно установить как блок. Игроки поблизости слышат один и тот же источник. |
 | [Spark108-Essentials](https://github.com/Spark108-NeoForgeMods/Spark108-Essentials) | Добавляет команды для домов, варпов, телепортации, управления инвентарём и просмотра сведений об игроках. Поддерживает экономику Spark108 и меню игрока Social. |
-| [Spark108-Fixes](https://github.com/Spark108-NeoForgeMods/Spark108-Fixes) | Исправляет синхронизацию экипировки и отрисовку плавильни Tinkers’ Construct, поворот блоков Forestry и совместимость дополнений с IC2. Обрабатывает циклы генерации в Skyblock Builder и безопасную выгрузку измерений удалённых островов. |
+| [Spark108-Fixes](https://github.com/Spark108-NeoForgeMods/Spark108-Fixes) | Исправляет синхронизацию экипировки и отрисовку плавильни Tinkers’ Construct, поворот блоков Forestry и совместимость дополнений с IC2. |
+| [[Spark108] SkyBlock](https://github.com/Spark108-NeoForgeMods/Spark108-Skyblock) | Создаёт острова по шаблонам и управляет командами, приглашениями и точками появления. При циклах генерации использует стабильный порядок объектов биомов, а с Infiniverse создаёт отдельные миры островов и безопасно выгружает их при простое или удалении. |
 | [Spark108-SkyBlockGUI](https://github.com/Spark108-NeoForgeMods/Spark108-SkyBlockGUI) | Позволяет выбрать шаблон острова по трёхмерному предпросмотру, создать остров, настроить команду и точки появления. Сервер проверяет права на каждое действие. |
 
 ## Прямые зависимости
@@ -43,10 +44,20 @@ flowchart TB
     Essentials -.->|баланс и платежи| Economy
     Essentials -.->|сведения об игроках и доступ к инвентарю| Social
     Fixes["Spark108-Fixes"]
-    GUI["Spark108-SkyBlockGUI"] --> Fixes
-    GUI --> Sky["Skyblock Builder"]
+    GUI["Spark108-SkyBlockGUI"] --> Sky["[Spark108] SkyBlock"]
     GUI --> LibX["LibX"]
     GUI --> Perms
+    Sky --> LibX
+    Sky -.->|отдельные миры островов| Infiniverse["Infiniverse"]
+    Sky -.->|скрытие кнопки настройки мира| GUI
+    Sky -.->|стартовые предметы и выпадение| Curios["Curios"]
+    Sky -.->|упоминание команды| MineMention["MineMention"]
+    Sky -.->|защита спавна| Cadmus["Cadmus"]
+    Sky -.->|задания на поиск структур| Heracles["Heracles"]
+    Sky -.->|оформление заданий| Resourceful["Resourceful Lib"]
+    Sky -.->|редактор заданий| Olympus["Olympus"]
+    Sky -.->|крафт в огне| EnderIO["Ender IO"]
+    Sky -.->|переходы между мирами| Cakes["Teleport Cakes"]
 
     Core -.->|выделение областей| WE["WorldEdit (NeoForge / Bukkit)"]
     Core -.->|без двойной рамки| CUI["WorldEdit CUI"]
@@ -59,13 +70,11 @@ flowchart TB
     Fixes -.->|API дополнений| IC2
     Fixes -.->|совместимость с IC2| Grav["Gravitation Suite"]
     Fixes -.->|совместимость с IC2| Solar["Advanced Solar Panels"]
-    Fixes -.->|генерация и удаление островов| Sky
-    Fixes -.->|выгрузка измерений| Infiniverse["Infiniverse"]
 
     classDef spark fill:#e6f0ff,stroke:#4374b5,color:#143967
     classDef external fill:#e6f6ef,stroke:#388269,color:#165141
-    class Core,Energy,Portal,Models,Carry,Economy,Social,Quiz,BoomBox,Essentials,Fixes,GUI spark
-    class Applied,Jade,CarryOn,Perms,LDLib,Sky,LibX,Infiniverse,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,IC2,Grav,Solar external
+    class Core,Energy,Portal,Models,Carry,Economy,Social,Quiz,BoomBox,Essentials,Fixes,GUI,Sky spark
+    class Applied,Jade,CarryOn,Perms,LDLib,LibX,Infiniverse,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,IC2,Grav,Solar,Curios,MineMention,Cadmus,Heracles,Resourceful,Olympus,EnderIO,Cakes external
 ```
 
 Spark108-BoomBox работает самостоятельно. Spark108-Fixes включает только исправления для обнаруженных совместимых модов.
