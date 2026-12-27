@@ -50,3 +50,7 @@
 	path = Spark108-Skyblock
 	url = https://github.com/Spark108-NeoForgeMods/Spark108-Skyblock.git
 	branch = neoforge-1.21.1
+[submodule "Spark108-SolarPanel"]
+	path = Spark108-SolarPanel
+	url = https://github.com/Spark108-NeoForgeMods/Spark108-SolarPanel.git
+	branch = neoforge-1.21.1

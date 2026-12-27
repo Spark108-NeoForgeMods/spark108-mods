@@ -1,11 +1,12 @@
 # Spark108 Mods
 
-Ветка `neoforge-1.21.1` объединяет моды для Minecraft 1.21.1 и NeoForge. Все подмодули используют одноимённую ветку. Для загрузки BoomBox, ChatQuiz и Essentials нужен доступ к их приватным репозиториям.
+Ветка `neoforge-1.21.1` объединяет моды для Minecraft 1.21.1 и NeoForge. Все подмодули используют одноимённую ветку. Для загрузки AE2Energy, BoomBox, ChatQuiz, Essentials и SolarPanel нужен доступ к их приватным репозиториям.
 
 | Мод | Назначение |
 | --- | --- |
 | [Spark108-Core](https://github.com/Spark108-NeoForgeMods/spark108-core) | Предоставляет редактор серверных JSON-настроек `/cmgr gui` и API выделения областей с отображением границ и точек. Потокобезопасный тип `StackInteger` позволяет хранить целые числа за пределами диапазона `long`. |
 | [Spark108-AE2Energy](https://github.com/Spark108-NeoForgeMods/Spark108-AE2Energy) | Хранит RF в девяти типах обычных МЭ-ячеек и бесконечной ячейке на основе `StackInteger`, передаёт энергию по кабелям Applied Energistics 2 через интерфейсы FE и EU с защитой от зацикливания. Добавляет терминал с зарядным слотом, монитор, излучатель уровня и API для механизмов. |
+| [Spark108-SolarPanel](https://github.com/Spark108-NeoForgeMods/Spark108-SolarPanel) | Добавляет 32 солнечные панели для IndustrialCraft 2 Refactored и 48 ингредиентов. Панели накапливают EU, передают энергию в сеть и заряжают до четырёх предметов. |
 | [Spark108-AutoEndPortal](https://github.com/Spark108-NeoForgeMods/spark108-autoendportal) | После первой победы над драконом Энда активирует рамки и зарегистрированные области порталов. Победителю можно назначить денежную награду. |
 | [Spark108-Models](https://github.com/Spark108-NeoForgeMods/spark108-models) | Добавляет пять декоративных статуй с подсвеченными деталями и общей настройкой крафта в Spark108-Core. В руке и на земле видны миниатюры, а детализация установленных статуй зависит от расстояния и настроек графики. |
 | [Spark108-CarryOnPermissions](https://github.com/Spark108-NeoForgeMods/Spark108-CarryOnPermissions) | Проверяет право игрока в LuckPerms, прежде чем разрешить перенос блоков и существ с помощью Carry On. |
@@ -29,6 +30,8 @@ flowchart TB
     Energy --> Applied["Applied Energistics 2"]
     Energy -.->|обмен EU и зарядка| IC2["IndustrialCraft 2 Refactored"]
     Energy -.->|подсказки| Jade["Jade"]
+    Panels["Spark108-SolarPanel"] --> Core
+    Panels --> IC2
     Portal["Spark108-AutoEndPortal"] --> Core
     Models["Spark108-Models"] --> Core
     Carry["Spark108-CarryOnPermissions"] --> CarryOn["Carry On"]
@@ -77,7 +80,7 @@ flowchart TB
 
     classDef spark fill:#e6f0ff,stroke:#4374b5,color:#143967
     classDef external fill:#e6f6ef,stroke:#388269,color:#165141
-    class Core,Energy,Portal,Models,Carry,Economy,Social,Quiz,BoomBox,Essentials,Fixes,GUI,Sky spark
+    class Core,Energy,Panels,Portal,Models,Carry,Economy,Social,Quiz,BoomBox,Essentials,Fixes,GUI,Sky spark
     class Applied,Jade,CarryOn,Perms,LDLib,LibX,Infiniverse,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,IC2,Grav,Solar,Curios,MineMention,Cadmus,Heracles,Resourceful,Olympus,EnderIO,Cakes,MapJM,OPAC external
 ```
 
