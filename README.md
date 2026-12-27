@@ -5,7 +5,7 @@
 | Мод | Назначение |
 | --- | --- |
 | [Spark108-Core](https://github.com/Spark108-NeoForgeMods/spark108-core) | Предоставляет редактор серверных JSON-настроек `/cmgr gui` и API выделения областей с отображением границ и точек. Потокобезопасный тип `StackInteger` позволяет хранить целые числа за пределами диапазона `long`. |
-| [Spark108-AE2Energy](https://github.com/Spark108-NeoForgeMods/Spark108-AE2Energy) | Хранит RF в девяти типах обычных МЭ-ячеек и бесконечной ячейке на основе `StackInteger`, передаёт энергию через интерфейсы FE и EU по кабелям Applied Energistics 2. Добавляет терминал с зарядным слотом, монитор, излучатель уровня и API для механизмов. |
+| [Spark108-AE2Energy](https://github.com/Spark108-NeoForgeMods/Spark108-AE2Energy) | Хранит RF в девяти типах обычных МЭ-ячеек и бесконечной ячейке на основе `StackInteger`, передаёт энергию по кабелям Applied Energistics 2 через интерфейсы FE и EU с защитой от зацикливания. Добавляет терминал с зарядным слотом, монитор, излучатель уровня и API для механизмов. |
 | [Spark108-AutoEndPortal](https://github.com/Spark108-NeoForgeMods/spark108-autoendportal) | После первой победы над драконом Энда активирует рамки и зарегистрированные области порталов. Победителю можно назначить денежную награду. |
 | [Spark108-Models](https://github.com/Spark108-NeoForgeMods/spark108-models) | Добавляет пять декоративных статуй с подсвеченными деталями и общей настройкой крафта в Spark108-Core. В руке и на земле видны миниатюры, а детализация установленных статуй зависит от расстояния и настроек графики. |
 | [Spark108-CarryOnPermissions](https://github.com/Spark108-NeoForgeMods/Spark108-CarryOnPermissions) | Проверяет право игрока в LuckPerms, прежде чем разрешить перенос блоков и существ с помощью Carry On. |
