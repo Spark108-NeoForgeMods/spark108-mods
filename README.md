@@ -15,8 +15,8 @@
 | [Spark108-BoomBox](https://github.com/Spark108-NeoForgeMods/Spark108-Boombox) | Добавляет переносной проигрыватель MP3 и интернет-радио, который можно установить как блок. Игроки поблизости слышат один и тот же источник. |
 | [Spark108-Essentials](https://github.com/Spark108-NeoForgeMods/Spark108-Essentials) | Добавляет команды для домов, варпов, телепортации, управления инвентарём и просмотра сведений об игроках. Поддерживает экономику Spark108 и меню игрока Social. |
 | [Spark108-Fixes](https://github.com/Spark108-NeoForgeMods/Spark108-Fixes) | Исправляет синхронизацию экипировки и отрисовку плавильни Tinkers’ Construct, поворот блоков Forestry и совместимость дополнений с IC2. |
-| [[Spark108] SkyBlock](https://github.com/Spark108-NeoForgeMods/Spark108-Skyblock) | Создаёт острова по шаблонам, управляет командами и по умолчанию спасает падающих в пустоту игроков на блоке стекла. Обрабатывает циклы генерации, а с Infiniverse создаёт отдельные миры островов и безопасно выгружает их при простое или удалении. |
-| [Spark108-SkyBlockGUI](https://github.com/Spark108-NeoForgeMods/Spark108-SkyBlockGUI) | Позволяет выбрать шаблон острова по трёхмерному предпросмотру, создать остров, настроить команду и точки появления. Сервер проверяет права на каждое действие. |
+| [[Spark108] SkyBlock](https://github.com/Spark108-NeoForgeMods/Spark108-Skyblock) | Создаёт острова по шаблонам, спасает игроков при падении в пустоту и управляет отдельными мирами через Infiniverse. В личных мирах защищает территорию, задаёт границы и отслеживает лимиты блоков на чанк и остров. |
+| [Spark108-SkyBlockGUI](https://github.com/Spark108-NeoForgeMods/Spark108-SkyBlockGUI) | Позволяет выбрать шаблон по трёхмерному предпросмотру, создать остров, настроить команду и точки появления. В меню доступны границы, расход лимитов, настройки защиты, доверенные игроки и чёрный список. |
 
 ## Прямые зависимости
 
@@ -49,6 +49,10 @@ flowchart TB
     GUI --> Perms
     Sky --> LibX
     Sky -.->|отдельные миры островов| Infiniverse["Infiniverse"]
+    Sky -.->|радиус и права| Perms
+    Sky -.->|границы острова| MapJM["JourneyMap"]
+    Sky -.->|административные приваты| OPAC["Open Parties and Claims"]
+    Sky -.->|покупка расширений| Economy
     Sky -.->|скрытие кнопки настройки мира| GUI
     Sky -.->|стартовые предметы и выпадение| Curios["Curios"]
     Sky -.->|упоминание команды| MineMention["MineMention"]
@@ -74,7 +78,7 @@ flowchart TB
     classDef spark fill:#e6f0ff,stroke:#4374b5,color:#143967
     classDef external fill:#e6f6ef,stroke:#388269,color:#165141
     class Core,Energy,Portal,Models,Carry,Economy,Social,Quiz,BoomBox,Essentials,Fixes,GUI,Sky spark
-    class Applied,Jade,CarryOn,Perms,LDLib,LibX,Infiniverse,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,IC2,Grav,Solar,Curios,MineMention,Cadmus,Heracles,Resourceful,Olympus,EnderIO,Cakes external
+    class Applied,Jade,CarryOn,Perms,LDLib,LibX,Infiniverse,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,IC2,Grav,Solar,Curios,MineMention,Cadmus,Heracles,Resourceful,Olympus,EnderIO,Cakes,MapJM,OPAC external
 ```
 
 Spark108-BoomBox работает самостоятельно. Spark108-Fixes включает только исправления для обнаруженных совместимых модов.
