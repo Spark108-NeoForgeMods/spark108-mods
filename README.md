@@ -4,9 +4,9 @@
 
 | Мод | Назначение |
 | --- | --- |
-| [Spark108-Core](https://github.com/Spark108-NeoForgeMods/spark108-core) | Предоставляет редактор серверных JSON-настроек `/cmgr gui` и API выделения областей с отображением границ и точек. Потокобезопасный тип `StackInteger` позволяет хранить целые числа за пределами диапазона `long`. |
-| [Spark108-AE2Energy](https://github.com/Spark108-NeoForgeMods/Spark108-AE2Energy) | Хранит RF в девяти типах обычных МЭ-ячеек и бесконечной ячейке на основе `StackInteger`, передаёт энергию по кабелям Applied Energistics 2 через интерфейсы FE и EU с защитой от зацикливания. Добавляет терминал с зарядным слотом, монитор, излучатель уровня и API для механизмов. |
-| [Spark108-SolarPanel](https://github.com/Spark108-NeoForgeMods/Spark108-SolarPanel) | Добавляет 32 солнечные панели для IndustrialCraft 2 Refactored и 48 ингредиентов. Панели накапливают EU, передают энергию в сеть и заряжают до четырёх предметов. |
+| [Spark108-Core](https://github.com/Spark108-NeoForgeMods/spark108-core) | Предоставляет редактор серверных JSON-настроек `/cmgr gui` и API выделения областей с отображением границ и точек. Тип `StackInteger` и интерфейс `IStackEnergyStorage` позволяют хранить и передавать объёмы энергии за пределами диапазона `long`. |
+| [Spark108-AE2Energy](https://github.com/Spark108-NeoForgeMods/Spark108-AE2Energy) | Хранит RF в девяти типах обычных МЭ-ячеек и бесконечной ячейке, передаёт энергию через FE, EU и интерфейс Spark108-Core по сети Applied Energistics 2. Добавляет терминал с зарядным слотом, монитор, излучатель уровня и API для механизмов. |
+| [Spark108-SolarPanel](https://github.com/Spark108-NeoForgeMods/Spark108-SolarPanel) | Добавляет 32 солнечные панели с зарядкой предметов для IndustrialCraft 2 Refactored, 48 ингредиентов и синтезатор с тремя улучшениями. Синтезатор объединяет до семи видов панелей, выдаёт EU и RF, подключается к МЭ-сети кабелем AE2 и ведёт рейтинг игроков или островов. |
 | [Spark108-AutoEndPortal](https://github.com/Spark108-NeoForgeMods/spark108-autoendportal) | После первой победы над драконом Энда активирует рамки и зарегистрированные области порталов. Победителю можно назначить денежную награду. |
 | [Spark108-Models](https://github.com/Spark108-NeoForgeMods/spark108-models) | Добавляет пять декоративных статуй с подсвеченными деталями и общей настройкой крафта в Spark108-Core. В руке и на земле видны миниатюры, а детализация установленных статуй зависит от расстояния и настроек графики. |
 | [Spark108-CarryOnPermissions](https://github.com/Spark108-NeoForgeMods/Spark108-CarryOnPermissions) | Проверяет право игрока в LuckPerms, прежде чем разрешить перенос блоков и существ с помощью Carry On. |
@@ -32,6 +32,10 @@ flowchart TB
     Energy -.->|подсказки| Jade["Jade"]
     Panels["Spark108-SolarPanel"] --> Core
     Panels --> IC2
+    Panels -.->|подключение МЭ-кабеля| Applied
+    Panels -.->|передача RF в МЭ-ячейки| Energy
+    Panels -.->|панели аддона| Solar
+    Panels -.->|границы и рейтинг островов| Sky
     Portal["Spark108-AutoEndPortal"] --> Core
     Models["Spark108-Models"] --> Core
     Carry["Spark108-CarryOnPermissions"] --> CarryOn["Carry On"]
