@@ -54,3 +54,7 @@
 	path = Spark108-SolarPanel
 	url = https://github.com/Spark108-NeoForgeMods/Spark108-SolarPanel.git
 	branch = neoforge-1.21.1
+[submodule "Spark108-DevelopmentTest"]
+	path = Spark108-DevelopmentTest
+	url = https://github.com/Spark108-NeoForgeMods/Spark108-DevelopmentTest.git
+	branch = neoforge-1.21.1
