@@ -1,22 +1,24 @@
 # Spark108 Mods
 
-Ветка `neoforge-1.21.1` объединяет моды для Minecraft 1.21.1 и NeoForge. Все подмодули используют одноимённую ветку. Для загрузки AE2Energy, BoomBox, ChatQuiz, DevelopmentTest, Essentials и SolarPanel нужен доступ к их приватным репозиториям.
+Ветка `neoforge-1.21.1` объединяет моды для Minecraft 1.21.1 и NeoForge. Все подмодули используют одноимённую ветку. Для загрузки AE2Energy, AE2Machines, BoomBox, ChatQuiz, DevelopmentTest, Essentials и SolarPanel нужен доступ к их приватным репозиториям.
 
 | Мод | Назначение |
 | --- | --- |
 | [Spark108-Core](https://github.com/Spark108-NeoForgeMods/spark108-core) | Редактор `/cmgr gui` показывает названия и описания конфигураций и полей, а защищённые разделы доступны модам и закрыты для чтения и записи через `/cmgr`. Ядро также предоставляет API выделения областей, тип `StackInteger` и интерфейс `IStackEnergyStorage` для передачи энергии за пределами диапазона `long`. |
 | [Spark108-DevelopmentTest](https://github.com/Spark108-NeoForgeMods/Spark108-DevelopmentTest) | Операторы тестового сервера копируют скрипты между клиентом и сервером, переименовывают и удаляют их в двухпанельном проводнике. Редактор серверных файлов в `config` учитывает защиту Core и общий для обоих редакторов список запретов. |
 | [Spark108-AE2Energy](https://github.com/Spark108-NeoForgeMods/Spark108-AE2Energy) | Хранит RF в девяти типах обычных МЭ-ячеек и бесконечной ячейке, передаёт энергию через FE, EU и интерфейс Spark108-Core по сети Applied Energistics 2. Добавляет терминал с зарядным слотом, монитор, излучатель уровня и API для механизмов. |
+| [Spark108-AE2Machines](https://github.com/Spark108-NeoForgeMods/Spark108-AE2Machines) | Добавляет МЭ-версии двух механизмов Ender IO, шести механизмов IC2 Refactored и молекулярного преобразователя Advanced Solar Panels. У каждого механизма четыре тира и девять позиций с общими улучшениями, питанием от МЭ-сети, непрерывной обработкой и заказом гарантированных результатов через AE2. |
 | [Spark108-SolarPanel](https://github.com/Spark108-NeoForgeMods/Spark108-SolarPanel) | Добавляет 32 солнечные панели с зарядкой предметов для IC2 Refactored, 48 ингредиентов и синтезатор с тремя улучшениями, автоматизацией, голограммой рейтинга игроков или островов и анимацией в мире, руках и инвентаре. Синтезатор объединяет до семи видов панелей, выдаёт EU и RF и подключается к МЭ-сети AE2. |
 | [Spark108-AutoEndPortal](https://github.com/Spark108-NeoForgeMods/spark108-autoendportal) | После первой победы над драконом Энда активирует рамки и зарегистрированные области порталов. Победителю можно назначить денежную награду. |
 | [Spark108-Models](https://github.com/Spark108-NeoForgeMods/spark108-models) | Добавляет пять декоративных статуй с подсвеченными деталями и общей настройкой крафта в Spark108-Core. В руке и на земле видны миниатюры, а детализация установленных статуй зависит от расстояния и настроек графики. |
+| [Spark108-BSAddon](https://github.com/Spark108-NeoForgeMods/Spark108-BSAddon) | Заменяет гардероб Bounce Styles каталогом с поиском по названию и идентификатору, добавляет отдельный слот питомца. Предпросмотр поддерживает шесть режимов движения, поворот, ручной и автоматический масштаб. |
 | [Spark108-CarryOnPermissions](https://github.com/Spark108-NeoForgeMods/Spark108-CarryOnPermissions) | Проверяет право игрока в LuckPerms, прежде чем разрешить перенос блоков и существ с помощью Carry On. |
 | [Spark108-EconomyApi](https://github.com/Spark108-NeoForgeMods/Spark108-EconomyAPI) | Предоставляет единый серверный API для балансов и переводов. Поддерживает собственное хранилище и несколько внешних экономических модов. |
 | [Spark108-Social](https://github.com/Spark108-NeoForgeMods/Spark108-Social) | Добавляет меню действий при взаимодействии с игроком, переводы валюты и обмен предметами с подтверждением. Через Spark108-Core можно настроить расположение подписей у модели игрока и доступ наблюдателей к взаимодействиям. |
 | [Spark108-ChatQuiz](https://github.com/Spark108-NeoForgeMods/Spark108-ChatQuiz) | Проводит викторины в общем чате и награждает первого игрока, ответившего правильно, монетами, предметами или опытом. Команда `/chatquiz editor` открывает редактор вопросов, категорий и наград. |
 | [Spark108-BoomBox](https://github.com/Spark108-NeoForgeMods/Spark108-Boombox) | Добавляет переносной проигрыватель MP3 и интернет-радио, который можно установить как блок. Игроки поблизости слышат один и тот же источник. |
 | [Spark108-Essentials](https://github.com/Spark108-NeoForgeMods/Spark108-Essentials) | Добавляет команды для домов, варпов, телепортации, управления инвентарём и просмотра сведений об игроках. Поддерживает экономику Spark108 и меню игрока Social. |
-| [Spark108-Fixes](https://github.com/Spark108-NeoForgeMods/Spark108-Fixes) | Исправляет синхронизацию экипировки и отрисовку плавильни Tinkers’ Construct, поворот блоков Forestry и совместимость дополнений с IC2. Предотвращает ошибку команд WorldEdit у игроков без WorldEdit CUI. |
+| [Spark108-Fixes](https://github.com/Spark108-NeoForgeMods/Spark108-Fixes) | Исправляет синхронизацию экипировки и отрисовку плавильни Tinkers’ Construct, поворот блоков Forestry и совместимость дополнений с IC2. Предотвращает ошибку команд WorldEdit у игроков без WorldEdit CUI и ограничивает автоматическую выдачу из компрессоров Ex Compressum выходными слотами. |
 | [[Spark108] SkyBlock](https://github.com/Spark108-NeoForgeMods/Spark108-Skyblock) | Создаёт острова по шаблонам, управляет отдельными мирами через Infiniverse и восстанавливает привязку игроков по составу команд. Защищает от падения в пустоту, задаёт границы и лимиты блоков, позволяет менять время суток, погоду и биом отдельно для каждого мира острова. |
 | [Spark108-SkyBlockGUI](https://github.com/Spark108-NeoForgeMods/Spark108-SkyBlockGUI) | Позволяет выбрать шаблон по трёхмерному предпросмотру, создать остров, настроить команду и точки появления. Показывает границы и расход лимитов, управляет защитой, доступом и настройками мира с проверкой прав на сервере. |
 
@@ -34,6 +36,11 @@ flowchart TB
     Energy --> Applied["Applied Energistics 2"]
     Energy -.->|обмен EU и зарядка| IC2["IndustrialCraft 2 Refactored"]
     Energy -.->|подсказки| Jade["Jade"]
+    Machines["Spark108-AE2Machines"] --> Applied
+    Machines --> Energy
+    Machines --> EnderIO["Ender IO"]
+    Machines -.->|шесть механизмов и их рецепты| IC2
+    Machines -.->|молекулярный преобразователь| Solar
     Panels["Spark108-SolarPanel"] --> Core
     Panels --> IC2
     Panels -.->|подключение МЭ-кабеля| Applied
@@ -42,6 +49,8 @@ flowchart TB
     Panels -.->|границы и рейтинг островов| Sky
     Portal["Spark108-AutoEndPortal"] --> Core
     Models["Spark108-Models"] --> Core
+    BSAddon["Spark108-BSAddon"] --> Bounce["Bounce Styles"]
+    BSAddon --> Gecko["GeckoLib"]
     Carry["Spark108-CarryOnPermissions"] --> CarryOn["Carry On"]
     Carry --> Perms["LuckPerms"]
     Social["Spark108-Social"] --> Economy["Spark108-EconomyApi"]
@@ -71,7 +80,7 @@ flowchart TB
     Sky -.->|задания на поиск структур| Heracles["Heracles"]
     Sky -.->|оформление заданий| Resourceful["Resourceful Lib"]
     Sky -.->|редактор заданий| Olympus["Olympus"]
-    Sky -.->|крафт в огне| EnderIO["Ender IO"]
+    Sky -.->|крафт в огне| EnderIO
     Sky -.->|переходы между мирами| Cakes["Teleport Cakes"]
 
     Core -.->|выделение областей| WE["WorldEdit (NeoForge / Bukkit)"]
@@ -83,14 +92,16 @@ flowchart TB
     Fixes -.->|экипировка и плавильня| TCon["Tinkers’ Construct"]
     Fixes -.->|направление блоков| Forestry["Forestry"]
     Fixes -.->|проверка канала CUI| WE
+    Fixes -.->|выдача из компрессоров| ExCompressum["Ex Compressum"]
+    Fixes -.->|проверка извлечения предметов| Balm["Balm"]
     Fixes -.->|API дополнений| IC2
     Fixes -.->|совместимость с IC2| Grav["Gravitation Suite"]
     Fixes -.->|совместимость с IC2| Solar["Advanced Solar Panels"]
 
     classDef spark fill:#e6f0ff,stroke:#4374b5,color:#143967
     classDef external fill:#e6f6ef,stroke:#388269,color:#165141
-    class Core,Development,Energy,Panels,Portal,Models,Carry,Economy,Social,Quiz,BoomBox,Essentials,Fixes,GUI,Sky spark
-    class KubeJS,Studio,Applied,Jade,CarryOn,Perms,LDLib,LibX,Infiniverse,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,IC2,Grav,Solar,Curios,MineMention,Cadmus,Heracles,Resourceful,Olympus,EnderIO,Cakes,MapJM,OPAC external
+    class Core,Development,Energy,Machines,Panels,Portal,Models,BSAddon,Carry,Economy,Social,Quiz,BoomBox,Essentials,Fixes,GUI,Sky spark
+    class KubeJS,Studio,Applied,Jade,Bounce,Gecko,CarryOn,Perms,LDLib,LibX,Infiniverse,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,ExCompressum,Balm,IC2,Grav,Solar,Curios,MineMention,Cadmus,Heracles,Resourceful,Olympus,EnderIO,Cakes,MapJM,OPAC external
 ```
 
 Spark108-BoomBox работает самостоятельно. Spark108-Fixes включает только исправления для обнаруженных совместимых модов.

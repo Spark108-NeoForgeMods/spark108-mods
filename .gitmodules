@@ -58,3 +58,11 @@
 	path = Spark108-DevelopmentTest
 	url = https://github.com/Spark108-NeoForgeMods/Spark108-DevelopmentTest.git
 	branch = neoforge-1.21.1
+[submodule "Spark108-BSAddon"]
+	path = Spark108-BSAddon
+	url = https://github.com/Spark108-NeoForgeMods/Spark108-BSAddon.git
+	branch = neoforge-1.21.1
+[submodule "Spark108-AE2Machines"]
+	path = Spark108-AE2Machines
+	url = https://github.com/Spark108-NeoForgeMods/Spark108-AE2Machines.git
+	branch = neoforge-1.21.1
