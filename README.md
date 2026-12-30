@@ -5,7 +5,7 @@
 | Мод | Назначение |
 | --- | --- |
 | [Spark108-Core](https://github.com/Spark108-NeoForgeMods/spark108-core) | Ядро переносит настройки из JSON в JSON5 и сохраняет комментарии при правках через `/cmgr gui` и команды, а доступ к защищённым файлам получают только операторы из `allowedNicknames`. Мод также предоставляет API выделения областей, тип `StackInteger` и интерфейс `IStackEnergyStorage` для передачи энергии за пределами диапазона `long`. |
-| [Spark108-DevelopmentTest](https://github.com/Spark108-NeoForgeMods/Spark108-DevelopmentTest) | Операторы тестового сервера редактируют серверные скрипты и рецепты механизмов в русифицированной KubeJS Studio. Двухпанельный проводник копирует файлы между клиентом и сервером, а редактор конфигураций учитывает защиту Core и список запретов в JSON5. |
+| [Spark108-DevelopmentTest](https://github.com/Spark108-NeoForgeMods/Spark108-DevelopmentTest) | Операторы тестового сервера редактируют скрипты и рецепты в русифицированной KubeJS Studio, копируют файлы и правят конфигурации с учётом защиты Core и списка запретов в JSON5. В режиме проверки прав игроки меняют собственную группу LuckPerms и статус оператора. |
 | [Spark108-AE2Energy](https://github.com/Spark108-NeoForgeMods/Spark108-AE2Energy) | Хранит RF в девяти типах обычных МЭ-ячеек и бесконечной ячейке, передаёт энергию через FE, EU и интерфейс Spark108-Core по сети Applied Energistics 2. Добавляет терминал с зарядным слотом, монитор, излучатель уровня и API для механизмов. |
 | [Spark108-AE2Machines](https://github.com/Spark108-NeoForgeMods/Spark108-AE2Machines) | Добавляет четыре тира МЭ-механизмов Ender IO, IC2 Refactored и Advanced Solar Panels с девятью позициями, общими улучшениями и передачей до 512 предметов за раз. Хранилища создания на 512–4096К, блоки обработки на 2, 8, 32 и 64 сопроцессора и бесконечные компоненты работают в процессорах AE2 и в отдельных контроллерах автокрафта. |
 | [Spark108-SolarPanel](https://github.com/Spark108-NeoForgeMods/Spark108-SolarPanel) | Добавляет 32 солнечные панели с зарядкой предметов для IC2 Refactored, 48 ингредиентов и синтезатор с тремя улучшениями, автоматизацией, голограммой рейтинга игроков или островов и анимацией в мире, руках и инвентаре. Синтезатор объединяет до семи видов панелей, выдаёт EU и RF и подключается к МЭ-сети AE2. |
@@ -32,6 +32,7 @@ flowchart TB
     Development -.->|серверные скрипты и данные| KubeJS["KubeJS"]
     Development -.->|русский интерфейс и сетевой редактор| Studio["KubeJS Studio"]
     Development -.->|диалоги Studio| LDLib
+    Development -.->|проверка групп| Perms
     Energy["Spark108-AE2Energy"] --> Core
     Energy --> Applied["Applied Energistics 2"]
     Energy -.->|обмен EU и зарядка| IC2["IndustrialCraft 2 Refactored"]
