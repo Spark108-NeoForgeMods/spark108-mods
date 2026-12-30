@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зависимости модов · Spark108</title>
+<style>
+  * { box-sizing: border-box }
+  body {
+    height: 100vh; height: 100dvh; margin: 0; display: flex; flex-direction: column;
+    font: 14px/1.45 "Segoe UI", Arial, sans-serif; color: #172f49; background: white;
+  }
+  header, .tools, .zoom, .key, .legend, .legend span, .brand, .status {
+    display: flex; align-items: center;
+  }
+  header, .key { padding: 0 24px; justify-content: space-between; gap: 12px }
+  header { padding-block: 18px 13px; flex-wrap: wrap }
+  .brand { gap: 13px }
+  .logo { background: #193e72; border-radius: 12px; color: white; padding: 8px; width: 44px; height: 44px }
+  h1 { margin: 0; font-size: 23px; line-height: 1.25; letter-spacing: -.5px; font-weight: 650 }
+  .brand small { font-size: 12px; color: #476386; font-weight: 600; letter-spacing: .4px }
+  .tools { gap: 12px }
+  input, button { font: inherit; color: inherit; border: 0; background: transparent }
+  button { cursor: pointer; white-space: nowrap; padding: 0 12px; font-weight: 500 }
+  button:hover, button:focus-visible { background: #ecf4ff; color: #174e9c }
+  :focus-visible { outline: 2px solid #2862af; outline-offset: -2px }
+  .search, .zoom, #fit { height: 39px; border: 1px solid #cbd6e2; border-radius: 8px }
+  .search { display: flex; align-items: center; padding-left: 11px; gap: 8px; color: #53708e }
+  .search:focus-within { border-color: #427ac1; box-shadow: 0 0 0 2px #e6f0ff }
+  input { width: clamp(185px, 20vw, 340px); height: 100%; color: #172f49; padding: 0 6px 0 0; min-width: 0 }
+  input:focus-visible { outline: 0 }
+  input::placeholder { color: #617691 }
+  .zoom { overflow: hidden }
+  .zoom button { height: 100%; width: 38px; padding: 0; font-size: 21px }
+  #scale { width: 62px; font-size: 14px; font-variant-numeric: tabular-nums }
+  #fit { display: flex; align-items: center; gap: 8px }
+  .key { font-size: 13px; color: #415975; padding-block: 5px 14px; flex-wrap: wrap }
+  .legend { gap: 8px 20px; flex-wrap: wrap }
+  .legend span { gap: 7px; white-space: nowrap }
+  .swatch { width: 16px; height: 12px; border-radius: 3px; border: 1px solid #4374b5; background: #e6f0ff }
+  .swatch.outside { border-color: #388269; background: #e6f6ef }
+  .status { gap: 8px; min-height: 22px; color: #546b85 }
+  #clear { color: #1955a2; padding: 1px 5px; border-radius: 4px }
+  main {
+    flex: 1; min-height: 0; position: relative; overflow: auto; cursor: grab; user-select: none;
+    border-block: 1px solid #ccd9e9; scrollbar-color: #a4b9cf transparent;
+    background: radial-gradient(circle, #dae4ef .85px, transparent 1px) 0 0 / 20px 20px, #f8fafc;
+  }
+  main.drag { cursor: grabbing }
+  #map { display: block; margin: auto; width: 100%; max-width: none }
+  #drawing { font: 15px "Segoe UI", Arial, sans-serif; text-anchor: middle }
+  .edge { stroke: #536e89; stroke-width: 1.6; fill: none; marker-end: url(#arrow) }
+  .optional { stroke-dasharray: 6 5 }
+  .label rect { fill: #f8fafc }
+  .label text { font-size: 14px; fill: #334e6b }
+  .node { cursor: pointer; outline: none }
+  .node rect { fill: var(--bg); stroke: var(--border); stroke-width: var(--outline, 1.45) }
+  .node text { fill: var(--fg); font-weight: 500 }
+  .node:hover rect, .node:focus-visible rect, .node.current rect { stroke-width: 3 }
+  .node.current rect { stroke: #144ca6 }
+  .node.current text { font-weight: 650 }
+  .muted { opacity: .14 }
+  .node.muted:hover, .node.muted:focus-visible { opacity: 1 }
+  .edge.active { stroke: #225dac; stroke-width: 2.4 }
+  .label.active text { font-weight: 600; fill: #144ca6 }
+  footer { padding: 13px 24px 12px }
+  #mini {
+    display: block; width: 100%; height: clamp(70px, 11vh, 154px); cursor: crosshair;
+    background: #f8fafc; border: 1px solid #d5dfeb; border-radius: 8px; touch-action: none;
+  }
+  #mini use { --outline: 5 }
+  #viewport { fill: #3478df; fill-opacity: .09; stroke: #2a66be; stroke-width: 2; vector-effect: non-scaling-stroke }
+  #summary { margin: 9px 0 0; font-size: 13px; color: #506782 }
+  @media(max-width: 960px) {
+    header, .key, footer { padding-inline: 14px }
+    header, .key { gap: 7px }
+    .tools { width: 100%; gap: 7px }
+    .search { flex: 1; min-width: 0 }
+    input { width: 100% }
+    .legend { gap: 4px 12px }
+    #summary { font-size: 12px }
+  }
+  @media(max-width: 600px), (max-height: 610px) {
+    header { padding-block: 8px }
+    .brand small, .logo, #fit span, #summary { display: none }
+    h1 { font-size: 18px }
+    .search, .zoom, #fit { height: 34px }
+    .zoom button { width: 29px }
+    #scale { width: 48px; font-size: 12px }
+    #fit { padding: 0 8px }
+    .key { padding-block: 0 7px; font-size: 12px; gap: 3px }
+    .legend { display: grid; grid-template-columns: auto auto }
+    .legend .direction { grid-column: 1 / -1 }
+    footer { padding-block: 8px }
+    #mini { height: 52px }
+  }
+  @media(max-width: 385px) {
+    .legend { grid-template-columns: 1fr; gap: 2px }
+    .legend span, .status { white-space: normal; flex-wrap: wrap }
+  }
+  @media print {
+    @page { size: landscape; margin: 1cm }
+    body { height: auto }
+    .tools, .status, #mini { display: none }
+    main { overflow: visible; flex: none }
+    #map { width: 100% !important; height: auto !important; margin: 0 !important }
+    .muted { opacity: 1 }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M16 11v6M6 22v-5h20v5"/>
+      <rect x="11" y="2" width="10" height="9" rx="2"/><rect x="1" y="22" width="10" height="8" rx="2"/>
+      <rect x="21" y="22" width="10" height="8" rx="2" fill="#9de0c3" stroke="#9de0c3"/>
+    </svg>
+    <div><small>Spark108 Mods · NeoForge 1.21.1</small><h1>Зависимости модов</h1></div>
+  </div>
+  <div class="tools">
+    <form class="search" role="search">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 6 6"/>
+      </svg>
+      <input id="query" type="search" list="mods" placeholder="Поиск" aria-label="Найти мод или плагин" autocomplete="off">
+      <datalist id="mods"></datalist>
+    </form>
+    <div class="zoom" role="group" aria-label="Масштаб">
+      <button id="minus" aria-label="Уменьшить">−</button>
+      <button id="scale" title="Вернуть масштаб 100 %">100%</button>
+      <button id="plus" aria-label="Увеличить">+</button>
+    </div>
+    <button id="fit" title="Показать всю схему" aria-label="Показать всю схему">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M1 6V1h5m4 0h5v5m0 4v5h-5m-4 0H1v-5"/>
+      </svg>
+      <span>Вся схема</span>
+    </button>
+  </div>
+</header>
+<div class="key">
+  <div class="legend">
+    <span><i class="swatch"></i>Spark108</span>
+    <span><i class="swatch outside"></i>Внешние моды и плагины</span>
+    <span><svg width="32" height="12" aria-hidden="true"><path stroke="#536e89" stroke-width="1.6" d="M0 6H25"/><path fill="#536e89" d="M23 1 32 6 23 11Z"/></svg>Обязательная связь</span>
+    <span><svg width="32" height="12" aria-hidden="true"><path stroke="#536e89" stroke-width="1.6" stroke-dasharray="5 4" d="M0 6H25"/><path fill="#536e89" d="M23 1 32 6 23 11Z"/></svg>Необязательная интеграция</span>
+    <span class="direction" id="direction"></span>
+  </div>
+  <div class="status"><span id="info" role="status"></span><button id="clear" hidden>Сбросить</button></div>
+</div>
+<main id="canvas" tabindex="0" aria-label="Стрелка ведёт от мода к его зависимости. Выберите мод, чтобы выделить его связи.">
+<!-- depens:start -->
+<!-- sha256 00b0b93877d79005fbb83fa10cee61f3a7156095174530db048535297cc8c5e9 -->
+<svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8210 785" role="group" aria-labelledby="graphTitle">
+<title id="graphTitle">Прямые зависимости модов Spark108</title>
+<desc>Стрелка ведёт от мода к его зависимости. Сплошная стрелка означает обязательную зависимость, пунктирная — необязательную интеграцию. Внешние моды и плагины выделены зелёным.</desc>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#536e89"/></marker></defs>
+<g id="drawing" transform="translate(26 26)">
+<path class="edge required" data-from="Development" data-to="Core" d="M1279.89,267.556L1581.185,285.422C1882.48,303.287,2485.071,339.019,2805.317,371.519C3125.564,404.018,3163.467,433.287,3182.418,447.921L3201.369,462.555"/>
+<path class="edge optional" data-from="Development" data-to="KubeJS" d="M1041.89,275.216L907.743,291.805C773.597,308.394,505.303,341.572,371.156,372.536C237.009,403.5,237.009,432.25,237.009,446.625L237.009,461"/>
+<path class="edge optional" data-from="Development" data-to="Studio" d="M1041.89,278.595L936.496,294.621C831.101,310.646,620.311,342.698,514.917,373.099C409.522,403.5,409.522,432.25,409.522,446.625L409.522,461"/>
+<path class="edge optional" data-from="Development" data-to="LDLib" d="M1041.89,283.491L963.165,298.701C884.441,313.911,726.991,344.33,649.711,373.919C572.432,403.507,575.322,432.263,576.768,446.642L578.213,461.02"/>
+<path class="edge required" data-from="Energy" data-to="Core" d="M2081.959,270.402L2252.909,287.793C2423.86,305.185,2765.76,339.967,2953.059,371.956C3140.358,403.945,3173.056,433.141,3189.404,447.738L3205.753,462.336"/>
+<path class="edge required" data-from="Energy" data-to="Applied" d="M1887.295,269.179L1689.965,286.774C1492.634,304.369,1097.973,339.56,909.714,371.632C721.454,403.703,739.596,432.657,748.667,447.134L757.738,461.61"/>
+<path class="edge optional" data-from="Energy" data-to="IC2" d="M1887.295,273.946L1765.679,290.747C1644.064,307.547,1400.832,341.149,1309.761,372.701C1218.69,404.253,1279.779,433.757,1310.324,448.509L1340.868,463.26"/>
+<path class="edge optional" data-from="Energy" data-to="Jade" d="M1984.627,284.5L1984.627,299.542C1984.627,314.583,1984.627,344.667,1984.627,374.083C1984.627,403.5,1984.627,432.25,1984.627,446.625L1984.627,461"/>
+<path class="edge required" data-from="Machines" data-to="Applied" d="M1714.938,43.667L1559.932,60.764C1404.925,77.861,1094.913,112.056,939.907,148.194C784.9,184.333,784.9,222.417,784.9,260.5C784.9,298.583,784.9,336.667,783.642,370.086C782.384,403.505,779.867,432.26,778.608,446.638L777.35,461.015"/>
+<path class="edge required" data-from="Machines" data-to="Energy" d="M1836.046,56L1845.657,71.042C1855.267,86.083,1874.489,116.167,1895.654,145.728C1916.82,175.29,1939.929,204.33,1951.484,218.85L1963.038,233.37"/>
+<path class="edge required" data-from="Machines" data-to="EnderIO" d="M1904.718,56L1957.368,71.042C2010.018,86.083,2115.318,116.167,2167.967,150.25C2220.617,184.333,2220.617,222.417,2220.617,260.5C2220.617,298.583,2220.617,336.667,2224.768,370.109C2228.919,403.552,2237.22,432.354,2241.371,446.755L2245.522,461.156"/>
+<path class="edge optional" data-from="Machines" data-to="IC2" d="M1731.416,56L1675.452,71.042C1619.488,86.083,1507.559,116.167,1451.595,150.25C1395.631,184.333,1395.631,222.417,1395.631,260.5C1395.631,298.583,1395.631,336.667,1395.446,370.083C1395.262,403.5,1394.893,432.25,1394.708,446.625L1394.524,461"/>
+<path class="edge optional" data-from="Machines" data-to="Solar" d="M1926.485,54.731L1997.46,69.985C2068.435,85.238,2210.386,115.744,2281.361,150.039C2352.337,184.333,2352.337,222.417,2352.337,260.5C2352.337,298.583,2352.337,336.667,2367.089,370.281C2381.841,403.896,2411.345,433.043,2426.097,447.616L2440.849,462.189"/>
+<path class="edge required" data-from="Panels" data-to="Core" d="M2295.185,43.705L2435.409,60.796C2575.633,77.887,2856.081,112.068,2996.305,148.201C3136.529,184.333,3136.529,222.417,3136.529,260.5C3136.529,298.583,3136.529,336.667,3149.137,370.246C3161.746,403.826,3186.963,432.902,3199.572,447.44L3212.18,461.978"/>
+<path class="edge required" data-from="Panels" data-to="IC2" d="M2103.107,47.658L2002.318,64.09C1901.528,80.522,1699.95,113.386,1599.161,148.86C1498.371,184.333,1498.371,222.417,1498.371,260.5C1498.371,298.583,1498.371,336.667,1485.101,370.257C1471.831,403.848,1445.291,432.946,1432.02,447.496L1418.75,462.045"/>
+<path class="edge optional" data-from="Panels" data-to="Applied" d="M2103.107,40.575L1905.851,58.188C1708.595,75.8,1314.082,111.025,1116.826,147.679C919.57,184.333,919.57,222.417,919.57,260.5C919.57,298.583,919.57,336.667,901.047,370.337C882.523,404.007,845.476,433.264,826.953,447.892L808.43,462.521"/>
+<path class="edge optional" data-from="Panels" data-to="Energy" d="M2178.248,56L2165.15,71.042C2152.053,86.083,2125.858,116.167,2098.088,145.78C2070.318,175.394,2040.974,204.538,2026.302,219.109L2011.63,233.681"/>
+<path class="edge optional" data-from="Panels" data-to="Solar" d="M2260.225,56L2298.505,71.042C2336.785,86.083,2413.346,116.167,2451.626,150.25C2489.906,184.333,2489.906,222.417,2489.906,260.5C2489.906,298.583,2489.906,336.667,2487.146,370.095C2484.386,403.524,2478.866,432.298,2476.106,446.685L2473.346,461.072"/>
+<path class="edge optional" data-from="Panels" data-to="Sky" d="M2295.185,36.488L2686.653,54.782C3078.121,73.075,3861.056,109.663,4252.524,142.331C4643.991,175,4643.991,203.75,4643.991,218.125L4643.991,232.5"/>
+<path class="edge required" data-from="Portal" data-to="Core" d="M6100.803,264.734L5627.652,283.07C5154.501,301.406,4208.198,338.078,3731.736,370.806C3255.275,403.534,3248.654,432.318,3245.343,446.71L3242.033,461.102"/>
+<path class="edge required" data-from="Models" data-to="Core" d="M3269.491,284.5L3278.153,299.542C3286.816,314.583,3304.141,344.667,3301.901,374.217C3299.661,403.767,3277.857,432.785,3266.955,447.293L3256.053,461.802"/>
+<path class="edge required" data-from="BSAddon" data-to="Bounce" d="M1528.965,56L1541.61,71.042C1554.254,86.083,1579.543,116.167,1592.188,145.583C1604.832,175,1604.832,203.75,1604.832,218.125L1604.832,232.5"/>
+<path class="edge required" data-from="BSAddon" data-to="Gecko" d="M1566.349,56L1602.423,71.042C1638.497,86.083,1710.646,116.167,1746.72,145.583C1782.794,175,1782.794,203.75,1782.794,218.125L1782.794,232.5"/>
+<path class="edge required" data-from="Carry" data-to="CarryOn" d="M2707.841,284.5L2706.524,299.542C2705.207,314.583,2702.574,344.667,2701.258,374.083C2699.941,403.5,2699.941,432.25,2699.941,446.625L2699.941,461"/>
+<path class="edge required" data-from="Carry" data-to="Perms" d="M2723.209,284.5L2731.524,299.542C2739.84,314.583,2756.471,344.667,2776.63,374.233C2796.789,403.8,2820.476,432.85,2832.32,447.375L2844.164,461.9"/>
+<path class="edge required" data-from="Social" data-to="Economy" d="M3707.614,262.841L4352.7,281.493C4997.786,300.144,6287.958,337.447,6978.497,370.933C7669.035,404.42,7759.939,434.089,7805.391,448.924L7850.844,463.759"/>
+<path class="edge required" data-from="Social" data-to="Core" d="M3593.222,284.5L3572.275,299.542C3551.327,314.583,3509.432,344.667,3458.549,374.455C3407.666,404.244,3347.794,433.738,3317.858,448.485L3287.923,463.232"/>
+<path class="edge required" data-from="Social" data-to="Perms" d="M3545.676,271.598L3420.247,288.79C3294.818,305.982,3043.96,340.366,2927.803,372.038C2811.646,403.71,2830.191,432.671,2839.464,447.151L2848.736,461.631"/>
+<path class="edge required" data-from="Quiz" data-to="Economy" d="M3103.529,262.795L3852.629,281.454C4601.729,300.113,6099.93,337.432,6891.853,370.914C7683.776,404.397,7769.422,434.044,7812.245,448.868L7855.068,463.692"/>
+<path class="edge required" data-from="Quiz" data-to="Perms" d="M2980.907,284.5L2961.8,299.542C2942.692,314.583,2904.477,344.667,2885.369,374.083C2866.261,403.5,2866.261,432.25,2866.261,446.625L2866.261,461"/>
+<path class="edge required" data-from="Quiz" data-to="LDLib" d="M2919.261,265.021L2546.603,283.31C2173.945,301.598,1428.629,338.174,1042.948,371.007C657.268,403.84,631.224,432.93,618.202,447.475L605.18,462.02"/>
+<path class="edge required" data-from="Essentials" data-to="Perms" d="M3374.365,50.313L3293.015,66.302C3211.664,82.292,3048.963,114.271,2967.612,149.302C2886.261,184.333,2886.261,222.417,2886.261,260.5C2886.261,298.583,2886.261,336.667,2883.743,370.093C2881.225,403.52,2876.189,432.29,2873.671,446.675L2871.153,461.06"/>
+<path class="edge optional" data-from="Essentials" data-to="Economy" d="M3560.709,34.376L4291.954,53.021C5023.199,71.667,6485.689,108.959,7216.935,146.646C7948.18,184.333,7948.18,222.417,7948.18,260.5C7948.18,298.583,7948.18,336.667,7945.661,370.093C7943.143,403.52,7938.107,432.29,7935.589,446.675L7933.071,461.06"/>
+<path class="edge optional" data-from="Essentials" data-to="Social" d="M3500.96,56L3521.908,71.042C3542.855,86.083,3584.75,116.167,3605.698,145.583C3626.645,175,3626.645,203.75,3626.645,218.125L3626.645,232.5"/>
+<path class="edge required" data-from="Sky" data-to="LibX" d="M4549.418,270.471L4384.569,287.851C4219.72,305.231,3890.022,339.99,3725.173,371.745C3560.325,403.5,3560.325,432.25,3560.325,446.625L3560.325,461"/>
+<path class="edge optional" data-from="Sky" data-to="Infiniverse" d="M4549.418,272.073L4409.573,289.186C4269.728,306.299,3990.039,340.524,3850.194,372.012C3710.35,403.5,3710.35,432.25,3710.35,446.625L3710.35,461"/>
+<path class="edge optional" data-from="Sky" data-to="Perms" d="M4549.418,267.038L4289.747,284.99C4030.077,302.942,3510.736,338.846,3235.083,371.39C2959.431,403.934,2927.466,433.119,2911.484,447.711L2895.502,462.303"/>
+<path class="edge optional" data-from="Sky" data-to="Elementa" d="M4549.418,275.076L4441.63,291.688C4333.842,308.301,4118.266,341.525,4010.478,372.513C3902.691,403.5,3902.691,432.25,3902.691,446.625L3902.691,461"/>
+<path class="edge optional" data-from="Sky" data-to="MapJM" d="M4549.418,280.327L4474.353,296.064C4399.289,311.801,4249.159,343.276,4174.095,373.388C4099.03,403.5,4099.03,432.25,4099.03,446.625L4099.03,461"/>
+<path class="edge optional" data-from="Sky" data-to="WE" d="M4549.418,262.868L3804.548,281.515C3059.679,300.162,1569.941,337.456,825.072,375.145C80.203,412.833,80.203,450.917,80.203,487.625C80.203,524.333,80.203,559.667,569.268,594.24C1058.333,628.813,2036.463,662.626,2525.528,679.533L3014.593,696.439"/>
+<path class="edge optional" data-from="Sky" data-to="OPAC" d="M4576.509,284.5L4534.215,299.542C4491.921,314.583,4407.333,344.667,4365.039,374.083C4322.745,403.5,4322.745,432.25,4322.745,446.625L4322.745,461"/>
+<path class="edge optional" data-from="Sky" data-to="Economy" d="M4738.565,263.678L5289.406,282.19C5840.246,300.702,6941.928,337.726,7478.045,370.811C8014.163,403.895,7984.717,433.041,7969.993,447.613L7955.27,462.186"/>
+<path class="edge optional" data-from="Sky" data-to="FTBQuests" d="M4622.541,284.5L4609.097,299.542C4595.653,314.583,4568.766,344.667,4555.322,374.083C4541.878,403.5,4541.878,432.25,4541.878,446.625L4541.878,461"/>
+<path class="edge optional" data-from="Sky" data-to="FTBLibrary" d="M4665.442,284.5L4678.886,299.542C4692.329,314.583,4719.217,344.667,4732.661,374.083C4746.105,403.5,4746.105,432.25,4746.105,446.625L4746.105,461"/>
+<path class="edge optional" data-from="Sky" data-to="Curios" d="M4707.603,284.5L4747.47,299.542C4787.338,314.583,4867.073,344.667,4906.94,374.083C4946.808,403.5,4946.808,432.25,4946.808,446.625L4946.808,461"/>
+<path class="edge optional" data-from="Sky" data-to="MineMention" d="M4738.565,282.948L4803.026,298.248C4867.487,313.549,4996.409,344.149,5060.87,373.825C5125.331,403.5,5125.331,432.25,5125.331,446.625L5125.331,461"/>
+<path class="edge optional" data-from="Sky" data-to="Cadmus" d="M4738.565,277.003L4831.923,293.294C4925.281,309.585,5111.998,342.168,5205.356,372.834C5298.714,403.5,5298.714,432.25,5298.714,446.625L5298.714,461"/>
+<path class="edge optional" data-from="Sky" data-to="Heracles" d="M4738.565,273.665L4859.592,290.513C4980.619,307.36,5222.672,341.055,5343.699,372.278C5464.726,403.5,5464.726,432.25,5464.726,446.625L5464.726,461"/>
+<path class="edge optional" data-from="Sky" data-to="Resourceful" d="M4738.565,271.191L4891.244,288.451C5043.922,305.711,5349.279,340.23,5501.958,371.865C5654.636,403.5,5654.636,432.25,5654.636,446.625L5654.636,461"/>
+<path class="edge optional" data-from="Sky" data-to="Olympus" d="M4738.565,269.562L4921.529,287.093C5104.493,304.625,5470.422,339.687,5653.386,371.594C5836.35,403.5,5836.35,432.25,5836.35,446.625L5836.35,461"/>
+<path class="edge optional" data-from="Sky" data-to="EnderIO" d="M4549.418,265.083L4172.261,283.361C3795.104,301.639,3040.791,338.194,2659.483,370.873C2278.176,403.552,2269.874,432.354,2265.723,446.755L2261.572,461.156"/>
+<path class="edge optional" data-from="Sky" data-to="Cakes" d="M4738.565,268.376L4951.456,286.105C5164.348,303.834,5590.13,339.292,5803.021,371.396C6015.912,403.5,6015.912,432.25,6015.912,446.625L6015.912,461"/>
+<path class="edge optional" data-from="Core" data-to="WE" d="M3235.616,513L3235.616,526.667C3235.616,540.333,3235.616,567.667,3224.559,594.49C3213.501,621.313,3191.387,647.625,3180.33,660.782L3169.273,673.938"/>
+<path class="edge optional" data-from="Core" data-to="CUI" d="M3312.934,490.919L4011.703,508.266C4710.471,525.613,6108.007,560.306,6806.776,590.653C7505.544,621,7505.544,647,7505.544,660L7505.544,673"/>
+<path class="edge optional" data-from="Portal" data-to="Vault" d="M6210.053,284.5L6210.053,299.542C6210.053,314.583,6210.053,344.667,6210.053,374.083C6210.053,403.5,6210.053,432.25,6210.053,446.625L6210.053,461"/>
+<path class="edge optional" data-from="Economy" data-to="Magic" d="M7875.385,513L7845.322,526.667C7815.258,540.333,7755.132,567.667,7725.068,594.333C7695.005,621,7695.005,647,7695.005,660L7695.005,673"/>
+<path class="edge optional" data-from="Economy" data-to="SG" d="M7917.164,513L7910.892,526.667C7904.62,540.333,7892.075,567.667,7885.802,594.333C7879.53,621,7879.53,647,7879.53,660L7879.53,673"/>
+<path class="edge optional" data-from="Economy" data-to="SDM" d="M7960.801,513L7979.378,526.667C7997.954,540.333,8035.107,567.667,8053.683,594.333C8072.259,621,8072.259,647,8072.259,660L8072.259,673"/>
+<path class="edge optional" data-from="Fixes" data-to="TCon" d="M6773.394,280.862L6713.679,296.51C6653.963,312.158,6534.531,343.454,6474.816,373.477C6415.1,403.5,6415.1,432.25,6415.1,446.625L6415.1,461"/>
+<path class="edge optional" data-from="Fixes" data-to="Forestry" d="M6798.999,284.5L6766.347,299.542C6733.695,314.583,6668.392,344.667,6635.74,374.083C6603.088,403.5,6603.088,432.25,6603.088,446.625L6603.088,461"/>
+<path class="edge optional" data-from="Fixes" data-to="WE" d="M6928.801,278.788L6996.756,294.782C7064.711,310.775,7200.622,342.763,7268.577,377.798C7336.532,412.833,7336.532,450.917,7336.532,487.625C7336.532,524.333,7336.532,559.667,6660.188,594.444C5983.843,629.221,4631.154,663.441,3954.809,680.552L3278.465,697.662"/>
+<path class="edge optional" data-from="Fixes" data-to="ExCompressum" d="M6837.499,284.5L6828.977,299.542C6820.454,314.583,6803.409,344.667,6794.886,374.083C6786.364,403.5,6786.364,432.25,6786.364,446.625L6786.364,461"/>
+<path class="edge optional" data-from="Fixes" data-to="Balm" d="M6876.669,284.5L6892.695,299.542C6908.722,314.583,6940.775,344.667,6956.801,374.083C6972.828,403.5,6972.828,432.25,6972.828,446.625L6972.828,461"/>
+<path class="edge optional" data-from="Fixes" data-to="IC2" d="M6773.394,262.231L5931.64,280.984C5089.885,299.737,3406.376,337.244,2521.975,370.82C1637.575,404.396,1552.283,434.041,1509.637,448.864L1466.992,463.687"/>
+<path class="edge optional" data-from="Fixes" data-to="Grav" d="M6913.089,284.5L6951.941,299.542C6990.794,314.583,7068.499,344.667,7107.351,374.083C7146.203,403.5,7146.203,432.25,7146.203,446.625L7146.203,461"/>
+<path class="edge optional" data-from="Fixes" data-to="Solar" d="M6773.394,262.587L6077.308,281.281C5381.221,299.975,3989.048,337.362,3276.492,370.656C2563.935,403.949,2530.996,433.148,2514.526,447.747L2498.056,462.347"/>
+<g class="label" data-from="Development" data-to="KubeJS" transform="translate(237.01 374.75)"><rect x="-79" y="-20.5" width="158" height="41" rx="6"/><text y="-3.5">серверные скрипты и</text><text y="13.5">данные</text></g>
+<g class="label" data-from="Development" data-to="Studio" transform="translate(409.52 374.75)"><rect x="-77" y="-20.5" width="154" height="41" rx="6"/><text y="-3.5">русский интерфейс и</text><text y="13.5">сетевой редактор</text></g>
+<g class="label" data-from="Development" data-to="LDLib" transform="translate(761.19 337.72)"><rect x="-56" y="-12" width="112" height="24" rx="6"/><text y="5">диалоги Studio</text></g>
+<g class="label" data-from="Energy" data-to="IC2" transform="translate(1419.66 338.55)"><rect x="-73" y="-12" width="146" height="24" rx="6"/><text y="5">обмен EU и зарядка</text></g>
+<g class="label" data-from="Energy" data-to="Jade" transform="translate(1984.63 374.75)"><rect x="-39.5" y="-12" width="79" height="24" rx="6"/><text y="5">подсказки</text></g>
+<g class="label" data-from="Machines" data-to="IC2" transform="translate(1395.63 260.50)"><rect x="-85" y="-20.5" width="170" height="41" rx="6"/><text y="-3.5">шесть механизмов и их</text><text y="13.5">рецепты</text></g>
+<g class="label" data-from="Machines" data-to="Solar" transform="translate(2352.34 260.50)"><rect x="-64.5" y="-20.5" width="129" height="41" rx="6"/><text y="-3.5">молекулярный</text><text y="13.5">преобразователь</text></g>
+<g class="label" data-from="Panels" data-to="Applied" transform="translate(919.57 260.50)"><rect x="-91.5" y="-12" width="183" height="24" rx="6"/><text y="5">подключение МЭ-кабеля</text></g>
+<g class="label" data-from="Panels" data-to="Energy" transform="translate(2099.66 146.25)"><rect x="-94" y="-12" width="188" height="24" rx="6"/><text y="5">передача RF в МЭ-ячейки</text></g>
+<g class="label" data-from="Panels" data-to="Solar" transform="translate(2489.91 260.50)"><rect x="-55.5" y="-12" width="111" height="24" rx="6"/><text y="5">панели аддона</text></g>
+<g class="label" data-from="Panels" data-to="Sky" transform="translate(4643.99 146.25)"><rect x="-104" y="-12" width="208" height="24" rx="6"/><text y="5">границы и рейтинг островов</text></g>
+<g class="label" data-from="Essentials" data-to="Economy" transform="translate(7948.18 260.50)"><rect x="-65.5" y="-12" width="131" height="24" rx="6"/><text y="5">баланс и платежи</text></g>
+<g class="label" data-from="Essentials" data-to="Social" transform="translate(3626.65 146.25)"><rect x="-82.5" y="-20.5" width="165" height="41" rx="6"/><text y="-3.5">сведения об игроках и</text><text y="13.5">доступ к инвентарю</text></g>
+<g class="label" data-from="Sky" data-to="Infiniverse" transform="translate(3710.35 374.75)"><rect x="-96.5" y="-12" width="193" height="24" rx="6"/><text y="5">отдельные миры островов</text></g>
+<g class="label" data-from="Sky" data-to="Perms" transform="translate(3703.64 325.51)"><rect x="-78.5" y="-12" width="157" height="24" rx="6"/><text y="5">радиус и права меню</text></g>
+<g class="label" data-from="Sky" data-to="Elementa" transform="translate(3902.69 374.75)"><rect x="-80" y="-20.5" width="160" height="41" rx="6"/><text y="-3.5">оформление меню на</text><text y="13.5">клиенте</text></g>
+<g class="label" data-from="Sky" data-to="MapJM" transform="translate(4099.03 374.75)"><rect x="-63.5" y="-12" width="127" height="24" rx="6"/><text y="5">границы острова</text></g>
+<g class="label" data-from="Sky" data-to="WE" transform="translate(80.20 489.00)"><rect x="-74.5" y="-20.5" width="149" height="41" rx="6"/><text y="-3.5">выделение границ в</text><text y="13.5">NeoForge</text></g>
+<g class="label" data-from="Sky" data-to="OPAC" transform="translate(4322.75 374.75)"><rect x="-101.5" y="-12" width="203" height="24" rx="6"/><text y="5">административные приваты</text></g>
+<g class="label" data-from="Sky" data-to="Economy" transform="translate(6455.20 321.37)"><rect x="-77.5" y="-12" width="155" height="24" rx="6"/><text y="5">покупка расширений</text></g>
+<g class="label" data-from="Sky" data-to="FTBQuests" transform="translate(4541.88 374.75)"><rect x="-86" y="-20.5" width="172" height="41" rx="6"/><text y="-3.5">расширение острова за</text><text y="13.5">задание</text></g>
+<g class="label" data-from="Sky" data-to="FTBLibrary" transform="translate(4746.10 374.75)"><rect x="-102.5" y="-12" width="205" height="24" rx="6"/><text y="5">настройка и значок награды</text></g>
+<g class="label" data-from="Sky" data-to="Curios" transform="translate(4946.81 374.75)"><rect x="-82.5" y="-20.5" width="165" height="41" rx="6"/><text y="-3.5">стартовые предметы и</text><text y="13.5">выпадение</text></g>
+<g class="label" data-from="Sky" data-to="MineMention" transform="translate(5125.33 374.75)"><rect x="-80.5" y="-12" width="161" height="24" rx="6"/><text y="5">упоминание команды</text></g>
+<g class="label" data-from="Sky" data-to="Cadmus" transform="translate(5298.71 374.75)"><rect x="-54.5" y="-12" width="109" height="24" rx="6"/><text y="5">защита спавна</text></g>
+<g class="label" data-from="Sky" data-to="Heracles" transform="translate(5464.73 374.75)"><rect x="-96" y="-12" width="192" height="24" rx="6"/><text y="5">задания на поиск структур</text></g>
+<g class="label" data-from="Sky" data-to="Resourceful" transform="translate(5654.64 374.75)"><rect x="-78.5" y="-12" width="157" height="24" rx="6"/><text y="5">оформление заданий</text></g>
+<g class="label" data-from="Sky" data-to="Olympus" transform="translate(5836.35 374.75)"><rect x="-66.5" y="-12" width="133" height="24" rx="6"/><text y="5">редактор заданий</text></g>
+<g class="label" data-from="Sky" data-to="EnderIO" transform="translate(3371.04 322.19)"><rect x="-48" y="-12" width="96" height="24" rx="6"/><text y="5">крафт в огне</text></g>
+<g class="label" data-from="Sky" data-to="Cakes" transform="translate(6015.91 374.75)"><rect x="-92" y="-12" width="184" height="24" rx="6"/><text y="5">переходы между мирами</text></g>
+<g class="label" data-from="Core" data-to="WE" transform="translate(3235.62 595.00)"><rect x="-75.5" y="-12" width="151" height="24" rx="6"/><text y="5">выделение областей</text></g>
+<g class="label" data-from="Core" data-to="CUI" transform="translate(7505.54 595.00)"><rect x="-71.5" y="-12" width="143" height="24" rx="6"/><text y="5">без двойной рамки</text></g>
+<g class="label" data-from="Portal" data-to="Vault" transform="translate(6210.05 374.75)"><rect x="-63.5" y="-12" width="127" height="24" rx="6"/><text y="5">выплата награды</text></g>
+<g class="label" data-from="Economy" data-to="Magic" transform="translate(7695.00 595.00)"><rect x="-28" y="-12" width="56" height="24" rx="6"/><text y="5">баланс</text></g>
+<g class="label" data-from="Economy" data-to="SG" transform="translate(7879.53 595.00)"><rect x="-28" y="-12" width="56" height="24" rx="6"/><text y="5">баланс</text></g>
+<g class="label" data-from="Economy" data-to="SDM" transform="translate(8072.26 595.00)"><rect x="-28" y="-12" width="56" height="24" rx="6"/><text y="5">баланс</text></g>
+<g class="label" data-from="Fixes" data-to="TCon" transform="translate(6415.10 374.75)"><rect x="-89.5" y="-12" width="179" height="24" rx="6"/><text y="5">экипировка и плавильня</text></g>
+<g class="label" data-from="Fixes" data-to="Forestry" transform="translate(6603.09 374.75)"><rect x="-76.5" y="-12" width="153" height="24" rx="6"/><text y="5">направление блоков</text></g>
+<g class="label" data-from="Fixes" data-to="WE" transform="translate(7336.53 489.00)"><rect x="-76.5" y="-12" width="153" height="24" rx="6"/><text y="5">проверка канала CUI</text></g>
+<g class="label" data-from="Fixes" data-to="ExCompressum" transform="translate(6786.36 374.75)"><rect x="-91.5" y="-12" width="183" height="24" rx="6"/><text y="5">выдача из компрессоров</text></g>
+<g class="label" data-from="Fixes" data-to="Balm" transform="translate(6972.83 374.75)"><rect x="-79.5" y="-20.5" width="159" height="41" rx="6"/><text y="-3.5">проверка извлечения</text><text y="13.5">предметов</text></g>
+<g class="label" data-from="Fixes" data-to="IC2" transform="translate(4110.72 321.55)"><rect x="-60.5" y="-12" width="121" height="24" rx="6"/><text y="5">API дополнений</text></g>
+<g class="label" data-from="Fixes" data-to="Grav" transform="translate(7146.20 374.75)"><rect x="-74.5" y="-12" width="149" height="24" rx="6"/><text y="5">совместимость с IC2</text></g>
+<g class="label" data-from="Fixes" data-to="Solar" transform="translate(4617.13 320.49)"><rect x="-74.5" y="-12" width="149" height="24" rx="6"/><text y="5">совместимость с IC2</text></g>
+<g class="node spark" data-node="Core" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(3235.62 489.00)"><rect x="-77.5" y="-24" width="155" height="48" rx="6"/><text y="5">Spark108-Core</text></g>
+<g class="node spark" data-node="Development" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(1160.89 260.50)"><rect x="-119" y="-24" width="238" height="48" rx="6"/><text y="5">Spark108-DevelopmentTest</text></g>
+<g class="node external" data-node="KubeJS" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(237.01 489.00)"><rect x="-52" y="-24" width="104" height="48" rx="6"/><text y="5">KubeJS</text></g>
+<g class="node external" data-node="Studio" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(409.52 489.00)"><rect x="-75" y="-24" width="150" height="48" rx="6"/><text y="5">KubeJS Studio</text></g>
+<g class="node external" data-node="LDLib" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(581.03 489.00)"><rect x="-51" y="-24" width="102" height="48" rx="6"/><text y="5">LDLib2</text></g>
+<g class="node spark" data-node="Energy" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(1984.63 260.50)"><rect x="-97.5" y="-24" width="195" height="48" rx="6"/><text y="5">Spark108-AE2Energy</text></g>
+<g class="node external" data-node="Applied" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(774.90 489.00)"><rect x="-97.5" y="-24" width="195" height="48" rx="6"/><text y="5">Applied Energistics 2</text></g>
+<g class="node external" data-node="IC2" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(1394.16 489.00)"><rect x="-118.5" y="-24" width="237" height="48" rx="6"/><text y="5">IndustrialCraft 2 Refactored</text></g>
+<g class="node external" data-node="Jade" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(1984.63 489.00)"><rect x="-43.5" y="-24" width="87" height="48" rx="6"/><text y="5">Jade</text></g>
+<g class="node spark" data-node="Machines" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(1820.71 32.00)"><rect x="-106" y="-24" width="212" height="48" rx="6"/><text y="5">Spark108-AE2Machines</text></g>
+<g class="node external" data-node="EnderIO" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(2253.55 489.00)"><rect x="-57" y="-24" width="114" height="48" rx="6"/><text y="5">Ender IO</text></g>
+<g class="node external" data-node="Solar" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(2467.99 489.00)"><rect x="-103" y="-24" width="206" height="48" rx="6"/><text y="5">Advanced Solar Panels</text></g>
+<g class="node spark" data-node="Panels" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(2199.15 32.00)"><rect x="-96.5" y="-24" width="193" height="48" rx="6"/><text y="5">Spark108-SolarPanel</text></g>
+<g class="node spark" data-node="Sky" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(4643.99 260.50)"><rect x="-95" y="-24" width="190" height="48" rx="6"/><text y="5">[Spark108] SkyBlock</text></g>
+<g class="node spark" data-node="Portal" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(6210.05 260.50)"><rect x="-109.5" y="-24" width="219" height="48" rx="6"/><text y="5">Spark108-AutoEndPortal</text></g>
+<g class="node spark" data-node="Models" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(3255.67 260.50)"><rect x="-86.5" y="-24" width="173" height="48" rx="6"/><text y="5">Spark108-Models</text></g>
+<g class="node spark" data-node="BSAddon" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(1508.79 32.00)"><rect x="-92.5" y="-24" width="185" height="48" rx="6"/><text y="5">Spark108-BSAddon</text></g>
+<g class="node external" data-node="Bounce" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(1604.83 260.50)"><rect x="-73.5" y="-24" width="147" height="48" rx="6"/><text y="5">Bounce Styles</text></g>
+<g class="node external" data-node="Gecko" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(1782.79 260.50)"><rect x="-59" y="-24" width="118" height="48" rx="6"/><text y="5">GeckoLib</text></g>
+<g class="node spark" data-node="Carry" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(2709.94 260.50)"><rect x="-128" y="-24" width="256" height="48" rx="6"/><text y="5">Spark108-CarryOnPermissions</text></g>
+<g class="node external" data-node="CarryOn" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(2699.94 489.00)"><rect x="-57.5" y="-24" width="115" height="48" rx="6"/><text y="5">Carry On</text></g>
+<g class="node external" data-node="Perms" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(2866.26 489.00)"><rect x="-63.5" y="-24" width="127" height="48" rx="6"/><text y="5">LuckPerms</text></g>
+<g class="node spark" data-node="Social" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(3626.65 260.50)"><rect x="-81" y="-24" width="162" height="48" rx="6"/><text y="5">Spark108-Social</text></g>
+<g class="node spark" data-node="Economy" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(7928.18 489.00)"><rect x="-103.5" y="-24" width="207" height="48" rx="6"/><text y="5">Spark108-EconomyApi</text></g>
+<g class="node spark" data-node="Quiz" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(3011.40 260.50)"><rect x="-92.5" y="-24" width="185" height="48" rx="6"/><text y="5">Spark108-ChatQuiz</text></g>
+<g class="node spark" data-node="BoomBox" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(3102.80 32.00)"><rect x="-93.5" y="-24" width="187" height="48" rx="6"/><text y="5">Spark108-BoomBox</text></g>
+<g class="node spark" data-node="Essentials" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(3467.54 32.00)"><rect x="-93.5" y="-24" width="187" height="48" rx="6"/><text y="5">Spark108-Essentials</text></g>
+<g class="node spark" data-node="Fixes" tabindex="0" role="button" style="--bg:rgb(230, 240, 255);--border:rgb(67, 116, 181);--fg:rgb(20, 57, 103)" transform="translate(6851.10 260.50)"><rect x="-78" y="-24" width="156" height="48" rx="6"/><text y="5">Spark108-Fixes</text></g>
+<g class="node external" data-node="LibX" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(3560.32 489.00)"><rect x="-42.5" y="-24" width="85" height="48" rx="6"/><text y="5">LibX</text></g>
+<g class="node external" data-node="Infiniverse" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(3710.35 489.00)"><rect x="-62" y="-24" width="124" height="48" rx="6"/><text y="5">Infiniverse</text></g>
+<g class="node external" data-node="Elementa" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(3902.69 489.00)"><rect x="-81.5" y="-24" width="163" height="48" rx="6"/><text y="5">LemonElementa</text></g>
+<g class="node external" data-node="MapJM" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(4099.03 489.00)"><rect x="-69.5" y="-24" width="139" height="48" rx="6"/><text y="5">JourneyMap</text></g>
+<g class="node external" data-node="WE" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(3146.53 701.00)"><rect x="-128" y="-24" width="256" height="48" rx="6"/><text y="5">WorldEdit (NeoForge / Bukkit)</text></g>
+<g class="node external" data-node="OPAC" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(4322.75 489.00)"><rect x="-108.5" y="-24" width="217" height="48" rx="6"/><text y="5">Open Parties and Claims</text></g>
+<g class="node external" data-node="FTBQuests" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(4541.88 489.00)"><rect x="-65" y="-24" width="130" height="48" rx="6"/><text y="5">FTB Quests</text></g>
+<g class="node external" data-node="FTBLibrary" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(4746.10 489.00)"><rect x="-65" y="-24" width="130" height="48" rx="6"/><text y="5">FTB Library</text></g>
+<g class="node external" data-node="Curios" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(4946.81 489.00)"><rect x="-49" y="-24" width="98" height="48" rx="6"/><text y="5">Curios</text></g>
+<g class="node external" data-node="MineMention" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(5125.33 489.00)"><rect x="-73" y="-24" width="146" height="48" rx="6"/><text y="5">MineMention</text></g>
+<g class="node external" data-node="Cadmus" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(5298.71 489.00)"><rect x="-55" y="-24" width="110" height="48" rx="6"/><text y="5">Cadmus</text></g>
+<g class="node external" data-node="Heracles" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(5464.73 489.00)"><rect x="-56.5" y="-24" width="113" height="48" rx="6"/><text y="5">Heracles</text></g>
+<g class="node external" data-node="Resourceful" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(5654.64 489.00)"><rect x="-78.5" y="-24" width="157" height="48" rx="6"/><text y="5">Resourceful Lib</text></g>
+<g class="node external" data-node="Olympus" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(5836.35 489.00)"><rect x="-57.5" y="-24" width="115" height="48" rx="6"/><text y="5">Olympus</text></g>
+<g class="node external" data-node="Cakes" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(6015.91 489.00)"><rect x="-76.5" y="-24" width="153" height="48" rx="6"/><text y="5">Teleport Cakes</text></g>
+<g class="node external" data-node="CUI" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(7505.54 701.00)"><rect x="-75" y="-24" width="150" height="48" rx="6"/><text y="5">WorldEdit CUI</text></g>
+<g class="node external" data-node="Vault" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(6210.05 489.00)"><rect x="-72" y="-24" width="144" height="48" rx="6"/><text y="5">Vault (Bukkit)</text></g>
+<g class="node external" data-node="Magic" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(7695.00 701.00)"><rect x="-69" y="-24" width="138" height="48" rx="6"/><text y="5">Magic Coins</text></g>
+<g class="node external" data-node="SG" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(7879.53 701.00)"><rect x="-70" y="-24" width="140" height="48" rx="6"/><text y="5">SG Economy</text></g>
+<g class="node external" data-node="SDM" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(8072.26 701.00)"><rect x="-77" y="-24" width="154" height="48" rx="6"/><text y="5">SDM Economy</text></g>
+<g class="node external" data-node="TCon" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(6415.10 489.00)"><rect x="-87.5" y="-24" width="175" height="48" rx="6"/><text y="5">Tinkers’ Construct</text></g>
+<g class="node external" data-node="Forestry" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(6603.09 489.00)"><rect x="-55" y="-24" width="110" height="48" rx="6"/><text y="5">Forestry</text></g>
+<g class="node external" data-node="ExCompressum" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(6786.36 489.00)"><rect x="-81" y="-24" width="162" height="48" rx="6"/><text y="5">Ex Compressum</text></g>
+<g class="node external" data-node="Balm" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(6972.83 489.00)"><rect x="-44.5" y="-24" width="89" height="48" rx="6"/><text y="5">Balm</text></g>
+<g class="node external" data-node="Grav" tabindex="0" role="button" style="--bg:rgb(230, 246, 239);--border:rgb(56, 130, 105);--fg:rgb(22, 81, 65)" transform="translate(7146.20 489.00)"><rect x="-83" y="-24" width="166" height="48" rx="6"/><text y="5">Gravitation Suite</text></g>
+</g>
+</svg>
+<template id="note">Spark108-BoomBox работает самостоятельно. Spark108-Fixes включает только исправления для обнаруженных совместимых модов.</template>
+<!-- depens:end -->
+</main>
+<footer>
+  <svg id="mini" preserveAspectRatio="none" aria-hidden="true" title="Перейти к участку схемы">
+    <use href="#drawing" pointer-events="none"/><rect id="viewport" pointer-events="none"/>
+  </svg>
+  <p id="summary"></p>
+</footer>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const canvas = byId('canvas'), map = byId('map'), mini = byId('mini'), viewport = byId('viewport');
+const query = byId('query'), clear = byId('clear'), info = byId('info');
+const { width, height } = map.viewBox.baseVal;
+const nodes = Array.from(map.querySelectorAll('.node'));
+const links = Array.from(map.querySelectorAll('[data-from]'));
+const nameOf = node => Array.from(node.querySelectorAll('text'), t => t.textContent).join(' ');
+const names = nodes.map(nameOf).sort((a, b) => a.localeCompare(b));
+byId('mods').replaceChildren(...names.map(name => new Option(name, name)));
+const compact = matchMedia('(max-width: 460px)');
+function searchHint() { query.placeholder = compact.matches ? 'Поиск' : 'Найти мод или плагин' }
+compact.onchange = searchHint;
+searchHint();
+byId('direction').textContent = map.querySelector('desc').textContent.split('. ')[0] + '.';
+byId('summary').append(byId('note').content.cloneNode(true));
+mini.setAttribute('viewBox', map.getAttribute('viewBox'));
+
+let zoom = 1, whole = false;
+function overview() {
+  const x = canvas.scrollLeft / zoom, y = canvas.scrollTop / zoom;
+  viewport.setAttribute('x', x);
+  viewport.setAttribute('y', y);
+  viewport.setAttribute('width', Math.min(width - x, canvas.clientWidth / zoom));
+  viewport.setAttribute('height', Math.min(height - y, canvas.clientHeight / zoom));
+}
+function center(x, y) {
+  canvas.scrollLeft = x * zoom - canvas.clientWidth / 2;
+  canvas.scrollTop = y * zoom - canvas.clientHeight / 2;
+  overview();
+}
+function resize(value, fit = false) {
+  const cx = (canvas.scrollLeft + canvas.clientWidth / 2 - Math.max(0, (canvas.clientWidth - width * zoom) / 2)) / zoom;
+  const cy = (canvas.scrollTop + canvas.clientHeight / 2 - Math.max(0, (canvas.clientHeight - height * zoom) / 2)) / zoom;
+  whole = fit;
+  const min = Math.min((canvas.clientWidth - 1) / width, (canvas.clientHeight - 1) / height);
+  zoom = fit ? min : Math.max(min, Math.min(2.5, value));
+  map.style.width = width * zoom + 'px';
+  map.style.height = height * zoom + 'px';
+  map.style.marginTop = Math.max(0, (canvas.clientHeight - height * zoom) / 2) + 'px';
+  byId('scale').textContent = Math.round(zoom * 100) + '%';
+  center(cx, cy);
+}
+byId('plus').onclick = () => resize(zoom * 1.25);
+byId('minus').onclick = () => resize(zoom / 1.25);
+byId('scale').onclick = () => resize(1);
+byId('fit').onclick = () => resize(1, true);
+canvas.addEventListener('scroll', overview);
+window.addEventListener('resize', () => resize(zoom, whole));
+function navigate(event) {
+  const bounds = mini.getBoundingClientRect();
+  center((event.clientX - bounds.left) / bounds.width * width,
+    (event.clientY - bounds.top) / bounds.height * height);
+}
+mini.onpointerdown = event => {
+  mini.setPointerCapture(event.pointerId);
+  navigate(event);
+};
+mini.onpointermove = event => { if (mini.hasPointerCapture(event.pointerId)) navigate(event) };
+
+function select(node) {
+  const id = node?.dataset.node;
+  const related = new Set([id]);
+  let count = 0;
+  for (const link of links) {
+    const { from, to } = link.dataset;
+    const active = from === id || to === id;
+    link.classList.toggle('muted', !!id && !active);
+    link.classList.toggle('active', active);
+    if (active && link.matches('.edge')) {
+      count++;
+      related.add(from);
+      related.add(to);
+    }
+  }
+  for (const n of nodes) {
+    n.classList.toggle('muted', !!id && !related.has(n.dataset.node));
+    n.classList.toggle('current', n === node);
+    n.setAttribute('aria-pressed', String(n === node));
+  }
+  info.textContent = node ? nameOf(node) + ' · связей ' + count : 'Выберите мод, чтобы увидеть его связи';
+  clear.hidden = !node;
+}
+function reset() {
+  query.value = '';
+  select(null);
+}
+function jump(node) {
+  if (zoom < .85) resize(1);
+  const a = node.getBoundingClientRect(), b = map.getBoundingClientRect();
+  center((a.x - b.x + a.width / 2) / zoom, (a.y - b.y + a.height / 2) / zoom);
+  select(node);
+}
+function find(submit) {
+  const term = query.value.trim().toLowerCase();
+  if (!term) return select(null);
+  const match = nodes.find(n => nameOf(n).toLowerCase() === term) ||
+    (submit && nodes.find(n => nameOf(n).toLowerCase().includes(term)));
+  if (match) jump(match);
+  else {
+    select(null);
+    if (submit) {
+      info.textContent = 'Мод не найден';
+      clear.hidden = false;
+    }
+  }
+}
+query.oninput = () => find(false);
+query.form.onsubmit = event => { event.preventDefault(); find(true) };
+clear.onclick = reset;
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') reset();
+  if (event.target.matches('.node') && ['Enter', ' '].includes(event.key)) {
+    event.preventDefault();
+    jump(event.target);
+  }
+});
+
+let drag = null, moved = false;
+canvas.onpointerdown = event => {
+  moved = false;
+  if (event.pointerType !== 'mouse' || event.button !== 0 || !event.target.closest('svg')) return;
+  drag = { x: event.clientX, y: event.clientY, left: canvas.scrollLeft, top: canvas.scrollTop };
+};
+canvas.onpointermove = event => {
+  if (!drag || !(event.buttons & 1)) return;
+  const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+  if (!canvas.hasPointerCapture(event.pointerId) && Math.hypot(dx, dy) < 4) return;
+  moved = true;
+  canvas.setPointerCapture(event.pointerId);
+  canvas.classList.add('drag');
+  canvas.scrollLeft = drag.left - dx;
+  canvas.scrollTop = drag.top - dy;
+};
+canvas.onpointerup = canvas.onpointercancel = () => { drag = null; canvas.classList.remove('drag') };
+canvas.onclick = event => {
+  if (moved) return;
+  const node = event.target.closest('.node');
+  query.value = '';
+  select(node?.classList.contains('current') ? null : node);
+};
+select(null);
+resize(Math.max(.85, Math.min(1, (canvas.clientHeight - 20) / height)));
+center(0, 0);
+</script>
+</body>
+</html>

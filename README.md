@@ -19,7 +19,7 @@
 | [Spark108-BoomBox](https://github.com/Spark108-NeoForgeMods/Spark108-Boombox) | Добавляет переносной проигрыватель MP3 и интернет-радио, который можно установить как блок. Игроки поблизости слышат один и тот же источник. |
 | [Spark108-Essentials](https://github.com/Spark108-NeoForgeMods/Spark108-Essentials) | Добавляет команды для домов, варпов, телепортации, управления инвентарём, починки предметов и просмотра сведений об игроках. Поддерживает экономику Spark108 и меню игрока Social. |
 | [Spark108-Fixes](https://github.com/Spark108-NeoForgeMods/Spark108-Fixes) | Исправляет синхронизацию экипировки и отрисовку плавильни Tinkers’ Construct, поворот блоков Forestry и совместимость дополнений с IC2. Предотвращает ошибку команд WorldEdit у игроков без WorldEdit CUI и ограничивает автоматическую выдачу из компрессоров Ex Compressum выходными слотами. |
-| [[Spark108] SkyBlock](https://github.com/Spark108-NeoForgeMods/Spark108-Skyblock) | Создаёт острова в отдельных мирах Infiniverse, восстанавливает состав команд, защищает от падения в пустоту и ограничивает строительство. Встроенное меню с тремя темами позволяет выбрать шаблон по трёхмерному предпросмотру, настроить команду, точки появления, защиту, время, погоду и биом, проверить границы и расход лимитов блоков. |
+| [[Spark108] SkyBlock](https://github.com/Spark108-NeoForgeMods/Spark108-Skyblock) | Создаёт миры островов с защитой от пустоты, рейтингом, учётом очков и лимитов блоков, управлением командой, климатом и точкой появления, а при наличии WorldEdit для NeoForge выделяет границы строительства. Прибавки к радиусу, купленные в меню за валюту Spark108-EconomyAPI по настраиваемым ценам, остаются у острова, а из наград FTB Quests учитываются только бонусы текущего владельца. |
 
 ## Прямые зависимости
 
@@ -67,9 +67,13 @@ flowchart TB
     Sky["[Spark108] SkyBlock"] --> LibX["LibX"]
     Sky -.->|отдельные миры островов| Infiniverse["Infiniverse"]
     Sky -.->|радиус и права меню| Perms
+    Sky -.->|оформление меню на клиенте| Elementa["LemonElementa"]
     Sky -.->|границы острова| MapJM["JourneyMap"]
+    Sky -.->|выделение границ в NeoForge| WE
     Sky -.->|административные приваты| OPAC["Open Parties and Claims"]
     Sky -.->|покупка расширений| Economy
+    Sky -.->|расширение острова за задание| FTBQuests["FTB Quests"]
+    Sky -.->|настройка и значок награды| FTBLibrary["FTB Library"]
     Sky -.->|стартовые предметы и выпадение| Curios["Curios"]
     Sky -.->|упоминание команды| MineMention["MineMention"]
     Sky -.->|защита спавна| Cadmus["Cadmus"]
@@ -97,7 +101,7 @@ flowchart TB
     classDef spark fill:#e6f0ff,stroke:#4374b5,color:#143967
     classDef external fill:#e6f6ef,stroke:#388269,color:#165141
     class Core,Development,Energy,Machines,Panels,Portal,Models,BSAddon,Carry,Economy,Social,Quiz,BoomBox,Essentials,Fixes,Sky spark
-    class KubeJS,Studio,Applied,Jade,Bounce,Gecko,CarryOn,Perms,LDLib,LibX,Infiniverse,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,ExCompressum,Balm,IC2,Grav,Solar,Curios,MineMention,Cadmus,Heracles,Resourceful,Olympus,EnderIO,Cakes,MapJM,OPAC external
+    class KubeJS,Studio,Applied,Jade,Bounce,Gecko,CarryOn,Perms,LDLib,LibX,Infiniverse,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,ExCompressum,Balm,IC2,Grav,Solar,Curios,MineMention,Cadmus,Heracles,Resourceful,Olympus,EnderIO,Cakes,MapJM,OPAC,Elementa,FTBQuests,FTBLibrary external
 ```
 
 Spark108-BoomBox работает самостоятельно. Spark108-Fixes включает только исправления для обнаруженных совместимых модов.
