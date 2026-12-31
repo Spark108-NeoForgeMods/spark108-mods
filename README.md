@@ -7,7 +7,7 @@
 | [Spark108-Core](https://github.com/Spark108-NeoForgeMods/spark108-core) | Ядро переносит настройки из JSON в JSON5 и сохраняет комментарии при правках через `/cmgr gui` и команды, а доступ к защищённым файлам получают только операторы из `allowedNicknames`. Мод также предоставляет API выделения областей, тип `StackInteger` и интерфейс `IStackEnergyStorage` для передачи энергии за пределами диапазона `long`. |
 | [Spark108-DevelopmentTest](https://github.com/Spark108-NeoForgeMods/Spark108-DevelopmentTest) | Операторы тестового сервера загружают предметы в МЭ-сети AE2, редактируют скрипты и рецепты в русифицированной KubeJS Studio, копируют файлы и правят конфигурации с учётом защиты Core и списка запретов в JSON5. В режиме проверки прав игроки меняют собственную группу LuckPerms и статус оператора. |
 | [Spark108-AE2Energy](https://github.com/Spark108-NeoForgeMods/Spark108-AE2Energy) | Хранит RF в девяти типах обычных МЭ-ячеек и бесконечной ячейке, передаёт энергию через FE, EU и интерфейс Spark108-Core по сети Applied Energistics 2. Добавляет терминал с зарядным слотом, монитор, излучатель уровня и API для механизмов. |
-| [Spark108-AE2Machines](https://github.com/Spark108-NeoForgeMods/Spark108-AE2Machines) | Добавляет четыре тира МЭ-механизмов Ender IO, IC2 Refactored и Advanced Solar Panels с девятью позициями, общими улучшениями и передачей до 512 предметов за раз. Расширяет AE2 контроллерами автокрафта, компонентами процессора и ячейками хранения предметов и жидкостей на 512–4096К и бесконечной ёмкости. |
+| [Spark108-AE2Machines](https://github.com/Spark108-NeoForgeMods/Spark108-AE2Machines) | Добавляет четыре тира МЭ-механизмов Ender IO, IC2 Refactored и Advanced Solar Panels с девятью позициями, общими улучшениями и передачей до 512 предметов за раз. Расширяет AE2 контроллерами автокрафта, компонентами процессора и ячейками на 512–4096К и бесконечной ёмкости, а с Draconic Evolution позволяет получать добычу и пузырьки опыта в промышленном спавнере. |
 | [Spark108-SolarPanel](https://github.com/Spark108-NeoForgeMods/Spark108-SolarPanel) | Добавляет 32 солнечные панели с зарядкой предметов для IC2 Refactored, 48 ингредиентов и синтезатор с тремя улучшениями, автоматизацией, голограммой рейтинга игроков или островов и анимацией в мире, руках и инвентаре. Синтезатор объединяет до семи видов панелей, выдаёт EU и RF и подключается к МЭ-сети AE2. |
 | [Spark108-AutoEndPortal](https://github.com/Spark108-NeoForgeMods/spark108-autoendportal) | После первой победы над драконом Энда активирует рамки и зарегистрированные области порталов. Победителю можно назначить денежную награду. |
 | [Spark108-Models](https://github.com/Spark108-NeoForgeMods/spark108-models) | Добавляет пять декоративных статуй с подсвеченными деталями и общей настройкой крафта в Spark108-Core. В руке и на земле видны миниатюры, а детализация установленных статуй зависит от расстояния и настроек графики. |
@@ -39,10 +39,12 @@ flowchart TB
     Energy -.->|обмен EU и зарядка| IC2["IndustrialCraft 2 Refactored"]
     Energy -.->|подсказки| Jade["Jade"]
     Machines["Spark108-AE2Machines"] --> Applied
+    Machines --> Core
     Machines --> Energy
     Machines --> EnderIO["Ender IO"]
     Machines -.->|шесть механизмов и их рецепты| IC2
     Machines -.->|молекулярный преобразователь| Solar
+    Machines -.->|души и ядра спавнера| Draconic["Draconic Evolution"]
     Panels["Spark108-SolarPanel"] --> Core
     Panels --> IC2
     Panels -.->|подключение МЭ-кабеля| Applied
@@ -105,7 +107,7 @@ flowchart TB
     classDef spark fill:#e6f0ff,stroke:#4374b5,color:#143967
     classDef external fill:#e6f6ef,stroke:#388269,color:#165141
     class Core,Development,Energy,Machines,Panels,Portal,Models,BSAddon,Carry,Economy,Social,Quiz,BoomBox,Essentials,Fixes,Sky spark
-    class KubeJS,Studio,Applied,Jade,Bounce,Gecko,CarryOn,Perms,LDLib,LibX,Infiniverse,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,ExCompressum,Balm,IC2,Grav,Solar,Curios,MineMention,Cadmus,Heracles,Resourceful,Olympus,EnderIO,Cakes,MapJM,OPAC,Elementa,FTBQuests,FTBLibrary external
+    class KubeJS,Studio,Applied,Jade,Bounce,Gecko,CarryOn,Perms,LDLib,LibX,Infiniverse,WE,CUI,Vault,Magic,SG,SDM,TCon,Forestry,ExCompressum,Balm,IC2,Grav,Solar,Curios,MineMention,Cadmus,Heracles,Resourceful,Olympus,EnderIO,Draconic,Cakes,MapJM,OPAC,Elementa,FTBQuests,FTBLibrary external
 ```
 
 Spark108-BoomBox работает самостоятельно. Spark108-Fixes включает только исправления для обнаруженных совместимых модов.
