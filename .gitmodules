@@ -62,3 +62,7 @@
 	path = Spark108-AE2Machines
 	url = https://github.com/Spark108-NeoForgeMods/Spark108-AE2Machines.git
 	branch = neoforge-1.21.1
+[submodule "Spark108-KubeJSIntegration"]
+	path = Spark108-KubeJSIntegration
+	url = https://github.com/Spark108-NeoForgeMods/Spark108-KubeJSIntegration.git
+	branch = neoforge-1.21.1
