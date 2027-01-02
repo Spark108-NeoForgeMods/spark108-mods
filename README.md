@@ -4,7 +4,7 @@
 
 | Мод | Назначение |
 | --- | --- |
-| [Spark108-Core](https://github.com/Spark108-NeoForgeMods/spark108-core) | Ядро переносит настройки из JSON в JSON5 и сохраняет комментарии при правках через `/cmgr gui` и команды, а доступ к защищённым файлам получают только операторы из `allowedNicknames`. Мод также предоставляет API выделения областей, тип `StackInteger` и интерфейс `IStackEnergyStorage` для передачи энергии за пределами диапазона `long`. |
+| [Spark108-Core](https://github.com/Spark108-NeoForgeMods/spark108-core) | Ядро переносит настройки из JSON в JSON5 и сохраняет комментарии при правках через `/cmgr gui`, команды и метод `ConfigurationSection.setValue`, а доступ к защищённым файлам получают только операторы из `allowedNicknames`. Мод также предоставляет API выделения областей, тип `StackInteger` и интерфейс `IStackEnergyStorage` для передачи энергии за пределами диапазона `long`. |
 | [Spark108-DevelopmentTest](https://github.com/Spark108-NeoForgeMods/Spark108-DevelopmentTest) | Операторы тестового сервера загружают предметы в МЭ-сети AE2, редактируют скрипты и рецепты в русифицированной KubeJS Studio, в том числе настраивают репликацию IC2R через KubeJSIntegration. Поддерживает работу с файлами и конфигурациями с учётом защиты Core и списка запретов в JSON5, проверку групп LuckPerms и статуса оператора. |
 | [Spark108-KubeJSIntegration](https://github.com/Spark108-NeoForgeMods/Spark108-KubeJSIntegration) | Через JSON-рецепты датапаков и скрипты KubeJS задаёт точный расход материи или поручает IC2 Refactored рассчитать его по рецептам и указанному составу. Поддерживает запрет сканирования и репликации предметов, в том числе в цифровом репликаторе AE2Machines. |
 | [Spark108-AE2Energy](https://github.com/Spark108-NeoForgeMods/Spark108-AE2Energy) | Хранит RF в девяти типах обычных МЭ-ячеек и бесконечной ячейке, передаёт энергию через FE, EU и интерфейс Spark108-Core по сети Applied Energistics 2. Добавляет терминал с зарядным слотом, монитор, излучатель уровня и API для механизмов. |
@@ -20,7 +20,7 @@
 | [Spark108-BoomBox](https://github.com/Spark108-NeoForgeMods/Spark108-Boombox) | Добавляет переносной проигрыватель MP3 и интернет-радио, который можно установить как блок. Игроки поблизости слышат один и тот же источник. |
 | [Spark108-Essentials](https://github.com/Spark108-NeoForgeMods/Spark108-Essentials) | Добавляет команды для домов, варпов, телепортации, управления инвентарём, починки предметов и просмотра сведений об игроках. Поддерживает экономику Spark108 и меню игрока Social. |
 | [Spark108-Fixes](https://github.com/Spark108-NeoForgeMods/Spark108-Fixes) | Исправляет синхронизацию экипировки и отрисовку плавильни Tinkers’ Construct, поворот блоков Forestry и совместимость дополнений с IC2. Предотвращает ошибку команд WorldEdit у игроков без WorldEdit CUI и ограничивает автоматическую выдачу из компрессоров Ex Compressum выходными слотами. |
-| [[Spark108] SkyBlock](https://github.com/Spark108-NeoForgeMods/Spark108-Skyblock) | Создаёт миры островов с защитой от пустоты, рейтингом, учётом очков и лимитов блоков, управлением командой, климатом и точкой появления, а при наличии WorldEdit для NeoForge выделяет границы строительства. Прибавки к радиусу, купленные в меню за валюту Spark108-EconomyAPI по настраиваемым ценам, остаются у острова, а из наград FTB Quests учитываются только бонусы текущего владельца. |
+| [[Spark108] SkyBlock](https://github.com/Spark108-NeoForgeMods/Spark108-Skyblock) | Создаёт острова по шаблонам с предпросмотром и правами LuckPerms, поддерживает защиту от пустоты, рейтинг, лимиты блоков, управление командой, климатом и точкой появления, выделение границ через WorldEdit и расширение острова за задания FTB Quests. Приветствует новичков и награждает первых игроков предметами, а при наличии Spark108-EconomyAPI также выдаёт денежные награды и принимает оплату за стартовые острова и расширения. |
 
 ## Прямые зависимости
 
@@ -75,13 +75,14 @@ flowchart TB
     Essentials -.->|сведения об игроках и доступ к инвентарю| Social
     Fixes["Spark108-Fixes"]
     Sky["[Spark108] SkyBlock"] --> LibX["LibX"]
+    Sky -->|Core 1.8.1+ для настроек и списка первых игроков| Core
     Sky -.->|отдельные миры островов| Infiniverse["Infiniverse"]
-    Sky -.->|радиус и права меню| Perms
+    Sky -.->|радиус, доступ к меню и шаблонам| Perms
     Sky -.->|оформление меню на клиенте| Elementa["LemonElementa"]
     Sky -.->|границы острова| MapJM["JourneyMap"]
     Sky -.->|выделение границ в NeoForge| WE
     Sky -.->|административные приваты| OPAC["Open Parties and Claims"]
-    Sky -.->|покупка расширений| Economy
+    Sky -.->|покупка островов и расширений, награды| Economy
     Sky -.->|расширение острова за задание| FTBQuests["FTB Quests"]
     Sky -.->|настройка и значок награды| FTBLibrary["FTB Library"]
     Sky -.->|стартовые предметы и выпадение| Curios["Curios"]
